@@ -155,7 +155,17 @@ summary{font-weight:700;cursor:pointer}
  .bairro{grid-template-columns:1fr}.map{position:relative;height:50vh}
  .row{grid-template-columns:minmax(0,1fr) 46px}.row .nm{grid-column:1/-1}
 }
-#ekpis .kpi b{font-size:clamp(26px,2.8vw,36px);white-space:nowrap}
+#ekpis{border-top:0;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr));margin:26px 0 12px}
+@media(max-width:1280px){#ekpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#ekpis{grid-template-columns:1fr}}
+#ekpis .kpi{border:1px solid var(--line);border-top:5px solid var(--ink);border-radius:12px;padding:18px 18px 16px;background:var(--card);box-shadow:0 2px 10px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:8px}
+#ekpis .kpi em{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+#ekpis .kpi b{font-size:clamp(26px,2.6vw,34px);overflow-wrap:anywhere}
+#ekpis .kpi span{line-height:1.4}
+#ekpis .kpi.hi{background:var(--acc);border-color:var(--acc);color:#fff}
+#ekpis .kpi.hi em,#ekpis .kpi.hi span{color:rgba(255,255,255,.88)}
+#ekpis .kpi.ind{border-top-color:var(--acc)}
+#ekpis .kpi.col{border-top-color:var(--mut)}
 .erows .row{grid-template-columns:minmax(130px,230px) minmax(0,1fr) 120px}
 .erows .row .tot{color:var(--ink);font-weight:600}
 .erows .nm button{all:unset;cursor:pointer;font-weight:600}
@@ -599,7 +609,7 @@ const by=f=>{const m=new Map();L.filter(f).forEach(e=>{const o=m.get(e.autor)||{
 const R=by(e=>ind(e.cat)),C=by(e=>!ind(e.cat));
 const anos=L.flatMap(e=>Object.keys(e.anos)).sort();
 const ate=E.ate?E.ate.slice(4)+"/"+E.ate.slice(0,4):"";
-$("ekpis").innerHTML=[[mi(tot),"pagos a Horizonte em emendas federais"],[mi(R.reduce((s,r)=>s+r.v,0)),"de emendas individuais de "+R.length+" parlamentares"],[mi(C.reduce((s,r)=>s+r.v,0)),"de emendas coletivas (bancada, comissões, relator)"],[anos[0]+"–"+anos[anos.length-1],"pagamentos até "+ate]].map(([n,t])=>`<div class="kpi"><b>${n}</b><span>${t}</span></div>`).join("");
+$("ekpis").innerHTML=[["hi","Total",mi(tot),"pagos a Horizonte em emendas federais"],["ind","Individuais",mi(R.reduce((s,r)=>s+r.v,0)),"de "+R.length+" deputados federais e senadores"],["col","Coletivas",mi(C.reduce((s,r)=>s+r.v,0)),"de bancada, comissões e relator geral"],["","Período",anos[0]+"–"+anos[anos.length-1],"pagamentos até "+ate]].map(([c,l,n,t])=>`<div class="kpi ${c}"><em>${l}</em><b>${n}</b><span>${t}</span></div>`).join("");
 const rows=(arr,cls)=>{const max=arr[0]?arr[0].v:1;return arr.map(r=>`<div class="row"><span class="nm"><button data-a="${esc(r.autor)}">${esc(r.autor)}</button><small>${esc(r.cat==="Deputado federal"?"Deputado(a) federal":r.cat)} · ${r.n} emenda${r.n>1?"s":""}</small></span><div class="ebar ${cls}" style="width:${Math.max(.6,r.v/max*100).toFixed(1)}%"></div><span class="tot">${mi(r.v)}</span></div>`).join("")};
 $("erank").innerHTML=rows(R,"");$("ecol").innerHTML=rows(C,"col");
 $("ea").innerHTML=`<option value="">Todos os autores</option>`+[...R,...C].map(r=>`<option>${esc(r.autor)}</option>`).join("");
