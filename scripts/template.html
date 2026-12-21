@@ -79,14 +79,28 @@ button{font:inherit;cursor:pointer}
 .pods{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .pod{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--card)}
 .pod h3{margin:0 0 4px}.pod .sub{margin:0 0 14px;color:var(--mut);font-size:.9rem}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:8px}
+.pod{container-type:inline-size}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;gap:6px}
+.step.p4{order:1}.step.p2{order:2}.step.p1{order:3}.step.p3{order:4}.step.p5{order:5}
 .step{background:none;border:0;padding:0;font:inherit;color:var(--ink);display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;cursor:pointer;min-width:0}
 .step img,.step .ph{width:64px;height:64px;border-radius:50%;object-fit:cover;background:var(--soft);display:grid;place-items:center;font-weight:800;color:#888;border:3px solid var(--line)}
 .step.p1 img,.step.p1 .ph{width:84px;height:84px}
 .step .nm{font-weight:700;font-size:.9rem;line-height:1.2;overflow-wrap:anywhere}.step .pt{font-size:.78rem;color:var(--mut)}
 .step .bk{width:100%;border-radius:8px 8px 0 0;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;padding:8px 4px;color:#fff}
 .step .bk b{font-size:1.6rem;line-height:1}.step .bk span{font-size:.75rem;opacity:.9}.step .bk i{font-style:normal;font-weight:800;font-size:.8rem;margin-bottom:4px}
-.step.p1 .bk{min-height:150px}.step.p2 .bk{min-height:118px}.step.p3 .bk{min-height:92px}
+.step.p1 .bk{min-height:150px}.step.p2 .bk{min-height:122px}.step.p3 .bk{min-height:100px}.step.p4 .bk{min-height:80px}.step.p5 .bk{min-height:66px}
+.step.p4 img,.step.p4 .ph,.step.p5 img,.step.p5 .ph{width:52px;height:52px}
+.pod.bad .p4 .bk{background:#e07c7e}.pod.bad .p5 .bk{background:#e99a9c;color:#3a0c0d}
+.pod.good .p4 .bk{background:#4fb3e0;color:#07202e}.pod.good .p5 .bk{background:#86ccec;color:#07202e}
+@container (max-width:520px){
+ .steps{grid-template-columns:repeat(3,1fr)}
+ .step.p4,.step.p5{grid-column:1/-1;flex-direction:row;text-align:left;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+ .step.p4{order:6;margin-top:6px}.step.p5{order:7}
+ .step.p4 img,.step.p4 .ph,.step.p5 img,.step.p5 .ph{width:40px;height:40px;border-width:2px}
+ .step.p4 .nm,.step.p5 .nm{flex:1}.step.p4 .pt,.step.p5 .pt{display:none}
+ .step.p4 .bk,.step.p5 .bk{width:auto;min-height:0;border-radius:8px;flex-direction:row;align-items:baseline;gap:6px;padding:6px 10px}
+ .step.p4 .bk span,.step.p5 .bk span{display:none}.step.p4 .bk i,.step.p5 .bk i{margin:0}
+}
 .pod.bad .p1 .bk{background:#9c2326}.pod.bad .p2 .bk{background:#c03336}.pod.bad .p3 .bk{background:#d4595c}
 .pod.good .p1 .bk{background:#0e6e99}.pod.good .p2 .bk{background:#1b8dc2}.pod.good .p3 .bk{background:#2a9fd2}
 .pod.bad .p1 img,.pod.bad .p1 .ph{border-color:#c03336}.pod.good .p1 img,.pod.good .p1 .ph{border-color:#37b8ea}
@@ -462,14 +476,13 @@ function podio(){
  $("ptitle").textContent="Pódio "+per();
  const pct=v=>v.sessoes?Math.round(100*v.faltas/v.sessoes):0;
  const draw=(id,rid,key,sort,lab,tag1,unit)=>{
-  const all=vv.filter(v=>v[key]>0).sort(sort),r=all.slice(0,3);
+  const all=vv.filter(v=>v[key]>0).sort(sort),r=all.slice(0,5);
   if(!r.length){$(id).innerHTML=`<p class="empty" style="grid-column:1/-1">Ninguém com ${lab} neste período.</p>`;$(rid).textContent="";return}
-  const pos=[1,0,2].filter(i=>r[i]);
+  const pos=[0,1,2,3,4].filter(i=>r[i]);
   $(id).innerHTML=pos.map(i=>{const v=r[i],n=i+1,tie=all.some((o,j)=>j!==i&&o[key]===v[key]);
    return `<button class="step p${n}" data-id="${v.id}" title="Ver detalhes">${n===1?`<span class="tag">${v.sexo==="F"?tag1.replace("Campeão","Campeã"):tag1}</span>`:""}${foto(v)}<span class="nm">${esc(v.nome)}</span><span class="pt">${esc(v.partido||"sem partido")}</span>
    <span class="bk"><i>${n}º lugar${tie?" (empate)":""}</i><b>${v[key]}</b><span>${unit(v)}</span></span></button>`}).join("");
-  const nx=all.slice(3,6);
-  $(rid).textContent=nx.length?"Depois: "+nx.map((v,i)=>`${i+4}º ${v.nome} (${v[key]})`).join(", ")+".":"";
+  $(rid).textContent="";
  };
  draw("pfaltas","rfaltas","faltas",(a,b)=>b.faltas-a.faltas||pct(b)-pct(a)||a.nome.localeCompare(b.nome),"faltas","Campeão de faltas",v=>`faltas em ${v.sessoes} sessões · ${pct(v)}%`);
  draw("pleis","rleis","leis",(a,b)=>b.leis-a.leis||a.nome.localeCompare(b.nome),"projetos de lei","Campeão de leis",v=>v.leis===1?"projeto de lei":"projetos de lei");
