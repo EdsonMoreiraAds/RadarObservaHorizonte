@@ -158,13 +158,22 @@ summary{font-weight:700;cursor:pointer}
 #ekpis{border-top:0;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr));margin:26px 0 12px}
 @media(max-width:1280px){#ekpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#ekpis{grid-template-columns:1fr}}
-#ekpis .kpi{border:1px solid var(--line);border-top:5px solid var(--ink);border-radius:12px;padding:18px 18px 16px;background:var(--card);box-shadow:0 2px 10px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:8px}
-#ekpis .kpi em{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
-#ekpis .kpi b{font-size:clamp(26px,2.6vw,34px);overflow-wrap:anywhere}
-#ekpis .kpi span{line-height:1.4}
-#ekpis .kpi.hi{background:var(--acc);border-color:var(--acc);color:#fff}
-#ekpis .kpi.hi em,#ekpis .kpi.hi span{color:rgba(255,255,255,.88)}
+:is(#kpis,#ekpis) .kpi{border:1px solid var(--line);border-top:5px solid var(--ink);border-radius:12px;padding:18px 18px 16px;background:var(--card);box-shadow:0 2px 10px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:8px}
+:is(#kpis,#ekpis) .kpi em{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+:is(#kpis,#ekpis) .kpi b{font-size:clamp(26px,2.6vw,34px);overflow-wrap:anywhere}
+:is(#kpis,#ekpis) .kpi span{line-height:1.4}
+:is(#kpis,#ekpis) .kpi.hi{background:var(--acc);border-color:var(--acc);color:#fff}
+:is(#kpis,#ekpis) .kpi.hi em,:is(#kpis,#ekpis) .kpi.hi span{color:rgba(255,255,255,.88)}
 #ekpis .kpi.ind{border-top-color:var(--acc)}
+#kpis{border-top:0;gap:14px;grid-template-columns:repeat(5,minmax(0,1fr));margin:26px 0 12px}
+@media(max-width:1280px){#kpis{grid-template-columns:repeat(4,minmax(0,1fr))}#kpis .kpi:first-child{grid-column:span 4}}
+@media(max-width:600px){#kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#kpis .kpi:first-child{grid-column:span 2}}
+#kpis .kpi b{font-size:clamp(30px,3.2vw,44px)}
+#kpis .kpi:first-child{background:var(--acc);border-color:var(--acc);color:#fff}
+#kpis .kpi:first-child span{color:rgba(255,255,255,.88)}
+#kpis .kpi:nth-child(2){border-top-color:var(--acc)}
+#kpis .kpi:nth-child(4){border-top-color:#f0a400}
+#kpis .kpi:nth-child(5){border-top-color:var(--mut)}
 #ekpis .kpi.col{border-top-color:var(--mut)}
 .erows .row{grid-template-columns:minmax(130px,230px) minmax(0,1fr) 120px}
 .erows .row .tot{color:var(--ink);font-weight:600}
