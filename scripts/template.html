@@ -142,6 +142,17 @@ summary{font-weight:700;cursor:pointer}
  .bairro{grid-template-columns:1fr}.map{position:relative;height:50vh}
  .row{grid-template-columns:minmax(0,1fr) 46px}.row .nm{grid-column:1/-1}
 }
+#ekpis .kpi b{font-size:clamp(26px,2.8vw,36px);white-space:nowrap}
+.erows .row{grid-template-columns:minmax(130px,230px) minmax(0,1fr) 120px}
+.erows .row .tot{color:var(--ink);font-weight:600}
+.erows .nm button{all:unset;cursor:pointer;font-weight:600}
+.erows .nm button:hover,.erows .nm button:focus-visible{text-decoration:underline;color:var(--acc)}
+.erows .nm small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+.ebar{height:22px;border-radius:4px;background:var(--acc)}
+.ebar.col{background:var(--mut)}
+.enote{margin-top:26px;padding:16px 18px;border-left:4px solid var(--acc);background:var(--soft);border-radius:0 8px 8px 0;max-width:80ch}
+.enote p{margin:0 0 10px}.enote p:last-child{margin:0}
+@media(max-width:900px){.erows .row{grid-template-columns:minmax(0,1fr) 104px}.erows .row .nm{grid-column:1/-1}}
 </style>
 <script>try{const m=localStorage.getItem("rh-mode")||"auto";document.documentElement.dataset.mode=m==="auto"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):m}catch(e){}</script>
 </head>
@@ -162,6 +173,7 @@ summary{font-weight:700;cursor:pointer}
   <li><a href="#sessoes">As sessões</a></li>
   <li><a href="#votos">Quem votou "não"</a></li>
   <li><a href="#historico">Histórico desde 2017</a></li>
+  <li><a href="#emendas">Quem mandou verba</a></li>
   <li><a href="#metodo">De onde vêm os números</a></li>
  </ul>
  <div class="foot" id="foot"></div>
@@ -250,6 +262,27 @@ summary{font-weight:700;cursor:pointer}
  <div style="height:30px"></div>
 </section>
 
+<section id="emendas">
+ <h2>Quem mandou dinheiro para Horizonte</h2>
+ <p class="lead">Emendas parlamentares federais pagas à Prefeitura, ao Fundo Municipal de Saúde e a entidades de Horizonte, desde 2015. Esta seção não muda com os seletores de mandato e ano do menu: mostra tudo.</p>
+ <div class="kpis" id="ekpis"></div>
+ <h3 style="margin-top:28px">Deputados federais e senadores</h3>
+ <p class="mut small">Total pago a Horizonte por emendas individuais de cada parlamentar. Clique no nome para ver as emendas.</p>
+ <div class="rows erows" id="erank"></div>
+ <h3 style="margin-top:30px">Emendas coletivas</h3>
+ <p class="mut small">Aqui não dá para saber qual parlamentar indicou o dinheiro: o sistema registra só a bancada, a comissão ou o relator.</p>
+ <div class="rows erows" id="ecol"></div>
+ <h3 style="margin-top:30px">Cada emenda</h3>
+ <div class="tools"><select id="ea" aria-label="Parlamentar"></select><input type="search" id="eq" placeholder="Buscar no objeto (ex.: pavimentação, praça)" aria-label="Buscar nas emendas"></div>
+ <p class="mut small" id="ecount"></p>
+ <div class="list" id="elist"></div>
+ <button class="more" id="emore" hidden>Mostrar mais</button>
+ <div class="enote">
+  <p><b>E os deputados estaduais?</b> Ficaram de fora porque o portal do Governo do Ceará não permite baixar esses dados de forma automática. No Ceará a emenda estadual não é obrigatória e vale perto de R$ 1,6 milhão por deputado por ano, bem menos que as federais. Em 2022, Horizonte não recebeu nenhuma.</p>
+  <p><b>Através de quem?</b> Nenhum sistema oficial registra qual vereador ou liderança local pediu a emenda. O governo anota só o parlamentar autor e quem recebeu o dinheiro (Prefeitura ou Fundo de Saúde).</p>
+ </div>
+</section>
+
 <section id="metodo">
  <h2>De onde vêm os números</h2>
  <details open><summary>A fonte</summary><p>Os seletores de mandato e de ano, no menu à esquerda, valem para todas as seções, menos o Histórico, que mostra tudo. Tudo sai do SAPL, o sistema oficial da Câmara Municipal de Horizonte (sapl.horizonte.ce.leg.br), pela API pública. Cada pedido tem link para a ficha oficial, onde dá para conferir.</p></details>
@@ -257,6 +290,7 @@ summary{font-weight:700;cursor:pointer}
  <details><summary>Homenagem ou trabalho</summary><p>Projetos de lei, de lei complementar e emendas à Lei Orgânica contam como projeto de lei, menos os que só dão nome a rua ou declaram utilidade pública. Requerimentos e indicações contam como pedido à Prefeitura, menos os de aplauso, congratulação ou pesar. Títulos de cidadão, comendas, moções e nomes de rua contam como homenagem. Propostas com vários autores contam para todos eles.</p></details>
  <details><summary>Pedidos por bairro e rua</summary><p>O bairro e a rua são lidos do texto do pedido, com grafias diferentes agrupadas (ex.: Malcozinhado e Mal Cozinhado). Um pedido que cita mais de um bairro aparece em todos. A lista junta os 20 bairros dos CEPs dos Correios e as localidades citadas pelos vereadores.</p></details>
  <details><summary>Sessões e resultados</summary><p>Cada sessão mostra as matérias do Expediente e da Ordem do Dia, com o resultado registrado pela Câmara (aprovado, rejeitado, lido, retirado etc.) e o placar. "Sem resultado registrado" quer dizer que a matéria entrou na pauta mas o sistema não traz o desfecho.</p></details>
+ <details><summary>Emendas parlamentares</summary><p>Vêm do arquivo de emendas do Portal da Transparência, da Controladoria-Geral da União. Conta o valor que foi de fato pago à Prefeitura de Horizonte, ao Fundo Municipal de Saúde e a associações da cidade, não o valor prometido. Empresas de Horizonte que venderam produtos pagos com emendas de outras cidades ficam de fora. O objeto vem do plano de trabalho ou do convênio de cada emenda, quando existe. Emendas de bancada, de comissão e de relator geral são coletivas e não dizem qual parlamentar indicou.</p></details>
  <details><summary>Votos</summary><p>Só votações nominais registradas no sistema. "Não votou" inclui ausência no momento da votação e o presidente da sessão, que em geral só vota para desempatar.</p></details>
  <details><summary>Salário</summary><p>O valor do subsídio dos vereadores ainda não foi incluído. Ele não está na API da Câmara e precisa ser confirmado na lei de fixação ou no Portal da Transparência.</p></details>
  <details><summary>Achou um erro?</summary><p>Este é um protótipo independente, sem vínculo com a Câmara, a Prefeitura ou partidos. Se um número estiver errado, confira na ficha oficial e avise para corrigirmos.</p></details>
@@ -532,6 +566,37 @@ $("burger").addEventListener("click",()=>{const o=$("nav").classList.toggle("ope
 links.forEach(a=>a.addEventListener("click",()=>{$("nav").classList.remove("open");$("burger").setAttribute("aria-expanded",false)}));
 all();
 }
+</script>
+<script id="emendas-data" type="application/json">__EMENDAS__</script>
+<script>
+(()=>{
+const E=JSON.parse(document.getElementById("emendas-data").textContent||"null");if(!E||!E.emendas)return;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl=n=>Number(n).toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+const mi=n=>n>=1e6?"R$ "+(n/1e6).toLocaleString("pt-BR",{maximumFractionDigits:2})+" mi":brl(n);
+const L=E.emendas,ind=c=>c==="Deputado federal"||c==="Senador";
+const tot=L.reduce((s,e)=>s+e.v,0);
+const by=f=>{const m=new Map();L.filter(f).forEach(e=>{const o=m.get(e.autor)||{autor:e.autor,cat:e.cat,v:0,n:0};o.v+=e.v;o.n++;m.set(e.autor,o)});return[...m.values()].sort((a,b)=>b.v-a.v)};
+const R=by(e=>ind(e.cat)),C=by(e=>!ind(e.cat));
+const anos=L.flatMap(e=>Object.keys(e.anos)).sort();
+const ate=E.ate?E.ate.slice(4)+"/"+E.ate.slice(0,4):"";
+$("ekpis").innerHTML=[[mi(tot),"pagos a Horizonte em emendas federais"],[mi(R.reduce((s,r)=>s+r.v,0)),"de emendas individuais de "+R.length+" parlamentares"],[mi(C.reduce((s,r)=>s+r.v,0)),"de emendas coletivas (bancada, comissões, relator)"],[anos[0]+"–"+anos[anos.length-1],"pagamentos até "+ate]].map(([n,t])=>`<div class="kpi"><b>${n}</b><span>${t}</span></div>`).join("");
+const rows=(arr,cls)=>{const max=arr[0]?arr[0].v:1;return arr.map(r=>`<div class="row"><span class="nm"><button data-a="${esc(r.autor)}">${esc(r.autor)}</button><small>${esc(r.cat==="Deputado federal"?"Deputado(a) federal":r.cat)} · ${r.n} emenda${r.n>1?"s":""}</small></span><div class="ebar ${cls}" style="width:${Math.max(.6,r.v/max*100).toFixed(1)}%"></div><span class="tot">${mi(r.v)}</span></div>`).join("")};
+$("erank").innerHTML=rows(R,"");$("ecol").innerHTML=rows(C,"col");
+$("ea").innerHTML=`<option value="">Todos os autores</option>`+[...R,...C].map(r=>`<option>${esc(r.autor)}</option>`).join("");
+let lim=15;
+function draw(){const a=$("ea").value,q=$("eq").value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+ const m=L.filter(e=>(!a||e.autor===a)&&(!q||e.obj.join(" ").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").includes(q)));
+ const s=m.reduce((x,e)=>x+e.v,0);
+ $("ecount").textContent=m.length+" emenda"+(m.length===1?"":"s")+", "+brl(s)+" pagos"+(a?" de "+a:"")+".";
+ $("elist").innerHTML=m.slice(0,lim).map(e=>`<div class="item"><div class="meta"><b>${esc(e.autor)}</b><span>${esc(e.tipo.replace("Emenda Individual - ","Individual, ").replace("Transferências","transferência"))}</span><span>${Object.keys(e.anos).join(", ")}</span><span>${esc(e.fav.map(f=>f.startsWith("FUNDO MUNICIPAL DE SAUDE")?"Fundo Municipal de Saúde":f.startsWith("MUNICIPIO DE")?"Prefeitura":f).join(", "))}</span>${e.cod!=="Sem informação"?`<span>Emenda ${esc(e.cod)}</span>`:""}<b>${brl(e.v)}</b></div><p>${e.obj.length?e.obj.map(esc).join("<br>"):'<span class="mut">O sistema não informa o objeto desta emenda.</span>'}</p></div>`).join("");
+ $("emore").hidden=m.length<=lim}
+$("ea").addEventListener("change",()=>{lim=15;draw()});$("eq").addEventListener("input",()=>{lim=15;draw()});
+$("emore").addEventListener("click",()=>{lim+=30;draw()});
+document.querySelectorAll(".erows").forEach(el=>el.addEventListener("click",ev=>{const b=ev.target.closest("button[data-a]");if(!b)return;$("ea").value=b.dataset.a;$("eq").value="";lim=15;draw();$("ea").scrollIntoView({block:"center"})}));
+draw();
+})();
 </script>
 </body>
 </html>

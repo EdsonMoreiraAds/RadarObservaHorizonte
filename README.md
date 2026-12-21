@@ -12,7 +12,8 @@ Painel independente sobre a Câmara Municipal de Horizonte (CE): presença, proj
 python3 scripts/dl3.py        # vereadores, sessões, presença, votos, matérias
 python3 scripts/dl_extra.py   # ordem do dia, expediente, tipos de sessão
 python3 scripts/build.py      # gera /tmp/radar/data.json
+python3 scripts/emendas.py --embed   # emendas federais (CGU) direto no index.html
 ```
-Depois, substitua `__DATA__` em `scripts/template.html` pelo JSON gerado e `__EMBED__` por `true`.
+Depois, substitua `__DATA__` em `scripts/template.html` pelo JSON gerado e `__EMBED__` por `true`. As emendas ficam na tag `<script id="emendas-data">` (no template, `__EMENDAS__`).
 
-Fonte: SAPL da Câmara Municipal de Horizonte. Protótipo sem vínculo com a Câmara, a Prefeitura ou partidos.
+Fontes: SAPL da Câmara Municipal de Horizonte e, para as emendas parlamentares, o Portal da Transparência (CGU). Protótipo sem vínculo com a Câmara, a Prefeitura ou partidos.
