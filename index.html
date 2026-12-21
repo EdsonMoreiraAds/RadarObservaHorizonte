@@ -100,6 +100,8 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 details{border-top:1px solid var(--line);padding:12px 0}
 summary{font-weight:700;cursor:pointer}
 .empty{padding:20px 0;color:var(--mut)}
+.btools{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;margin:6px 0}
+@media(max-width:900px){.btools{top:56px}}
 .badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--soft);color:#333}
 .badge.ok{background:#111;color:#fff}.badge.no{background:var(--acc);color:#fff}
 .vt{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;margin-top:6px}
@@ -146,8 +148,8 @@ summary{font-weight:700;cursor:pointer}
 
 <section id="bairro">
  <h2>O que pediram pelo seu bairro?</h2>
- <p class="lead">Escolha um bairro ou digite o nome de uma rua. O mapa mostra onde fica. Sem filtro, aparecem os pedidos da cidade inteira.</p>
- <div class="tools"><input type="search" id="bq" placeholder="Rua, bairro ou assunto (ex.: pavimentação)" aria-label="Buscar pedidos"></div>
+ <p class="lead">Digite ou escolha um bairro, localidade ou rua: a página desce até os pedidos. O mapa mostra onde fica. Sem filtro, aparecem os pedidos da cidade inteira.</p>
+ <div class="tools btools"><input type="search" id="bq" placeholder="Rua, bairro ou assunto (ex.: pavimentação)" aria-label="Buscar pedidos"></div>
  <div class="chips" id="bchips"></div>
  <div class="bairro">
   <div><p class="mut small" id="bcount"></p><div class="list" id="blist"></div><button class="more" id="bmore" hidden>Mostrar mais</button></div>
@@ -286,11 +288,13 @@ let bsel="",bshow=30;
 function bairroChips(){
  const mm=legM(),cnt={};
  mm.forEach(m=>m.b.forEach(b=>cnt[b]=(cnt[b]||0)+1));
- const list=D.bairros.slice().sort((a,b)=>(cnt[b]||0)-(cnt[a]||0)||a.localeCompare(b));
+ const tq=norm($("bq").value.trim());
+ const list=D.bairros.slice().filter(b=>!tq||norm(b).includes(tq)||b===bsel).sort((a,b)=>(cnt[b]||0)-(cnt[a]||0)||a.localeCompare(b));
  $("bchips").innerHTML=`<button class="chip" data-b="" aria-pressed="${bsel===""}">Cidade inteira</button>`+list.map(b=>`<button class="chip" data-b="${esc(b)}" aria-pressed="${b===bsel}">${esc(b)}<i>${cnt[b]||0}</i></button>`).join("");
 }
 function bairroList(){
- const q=norm($("bq").value.trim());
+ let q=norm($("bq").value.trim());
+ if(bsel&&q===norm(bsel))q="";
  let mm=legM().filter(m=>m.c==="pedido"||m.b.length);
  if(bsel)mm=mm.filter(m=>m.b.includes(bsel));
  if(q)mm=mm.filter(m=>norm(m.e).includes(q));
@@ -308,8 +312,18 @@ function setMap(){
  if($("map").src!==src)$("map").src=src;
  $("mapa").href="https://www.google.com/maps/search/?api=1&query="+u;
 }
-$("bchips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;bsel=b.dataset.b;bshow=30;bairroChips();bairroList();setMap()});
-$("bq").addEventListener("input",()=>{bshow=30;bairroList()});
+const toResults=()=>{const el=$("bcount"),t=document.querySelector(".btools"),off=(parseFloat(getComputedStyle(t).top)||0)+t.offsetHeight+8;const y=el.getBoundingClientRect().top;if(y>innerHeight*0.45||y<off)window.scrollTo({top:scrollY+y-off,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})};
+let btimer=0;
+$("bchips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;bsel=b.dataset.b;if(bsel&&norm($("bq").value.trim())!==norm(bsel))$("bq").value="";bshow=30;bairroChips();bairroList();setMap();toResults()});
+$("bq").addEventListener("input",()=>{
+ const q=norm($("bq").value.trim());
+ const hit=q.length>=3&&(D.bairros.find(b=>norm(b)===q)||(D.bairros.filter(b=>norm(b).startsWith(q)).length===1?D.bairros.find(b=>norm(b).startsWith(q)):""));
+ const prev=bsel;
+ if(hit)bsel=hit;else if(bsel&&!norm(bsel).includes(q))bsel="";
+ bshow=30;bairroChips();bairroList();if(bsel!==prev)setMap();
+ clearTimeout(btimer);if(q.length>=3)btimer=setTimeout(toResults,700);
+});
+$("bq").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();clearTimeout(btimer);toResults()}});
 $("bmore").addEventListener("click",()=>{bshow+=30;bairroList()});
 
 /* problema */
