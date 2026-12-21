@@ -8,7 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff;--ink:#111;--mut:#5f5f5f;--line:#e2e2e2;--soft:#f4f4f2;--acc:#e4002b;--side:#111;--sideink:#f2f2f2;--w:260px}
+:root{--bg:#fff;--ink:#111;--mut:#5f5f5f;--line:#e2e2e2;--soft:#f4f4f2;--acc:#e4002b;--side:#111;--sideink:#f2f2f2;--w:260px;--card:#fff;--lead:#333;--field:#bbb;--chipb:#ccc;--inv:#111;--invink:#fff;color-scheme:light}
+:root[data-mode=dark]{--bg:#121212;--ink:#f1f1f1;--mut:#a8a8a8;--line:#2e2e2e;--soft:#1f1f1f;--acc:#ff2a4f;--side:#0a0a0a;--card:#181818;--lead:#d4d4d4;--field:#444;--chipb:#3a3a3a;--inv:#f1f1f1;--invink:#111;color-scheme:dark}
+:root[data-mode=dark] .map iframe{filter:invert(.9) hue-rotate(180deg)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -31,7 +33,7 @@ section{padding:48px 0 32px;border-bottom:1px solid var(--line)}
 h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:800;font-stretch:112%;margin:0 0 14px;max-width:18ch}
 h2{font-size:clamp(26px,3.4vw,38px);line-height:1.08;font-weight:800;font-stretch:110%;margin:0 0 10px}
 h3{font-size:19px;margin:0 0 6px}
-.lead{font-size:18px;max-width:68ch;color:#333}
+.lead{font-size:18px;max-width:68ch;color:var(--lead)}
 .mut{color:var(--mut)}
 small,.small{font-size:13px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-top:4px solid var(--ink);margin:26px 0 8px}
@@ -39,13 +41,13 @@ small,.small{font-size:13px}
 .kpi b{display:block;font-size:clamp(34px,4vw,48px);font-weight:800;font-stretch:112%;line-height:1;font-variant-numeric:tabular-nums}
 .kpi span{font-size:14px;color:var(--mut)}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-input[type=search],.tools select{font:inherit;font-size:16px;padding:10px 12px;border:1px solid #bbb;border-radius:6px;background:#fff;color:var(--ink);min-height:44px}
+input[type=search],.tools select{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--field);border-radius:6px;background:var(--card);color:var(--ink);min-height:44px}
 input[type=search]{flex:1 1 220px}
 button{font:inherit;cursor:pointer}
-.chip{border:1px solid #ccc;background:#fff;border-radius:999px;padding:7px 12px;font-size:14px;min-height:36px}
-.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip{color:var(--ink);border:1px solid var(--chipb);background:var(--card);border-radius:999px;padding:7px 12px;font-size:14px;min-height:36px}
+.chip[aria-pressed=true]{background:var(--inv);color:var(--invink);border-color:var(--inv)}
 .chip i{font-style:normal;color:var(--mut);margin-left:4px}
-.chip[aria-pressed=true] i{color:#ccc}
+.chip[aria-pressed=true] i{color:var(--mut)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;max-height:190px;overflow:auto;padding:2px}
 .bairro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:16px}
 .map{position:sticky;top:12px;height:min(70vh,560px);border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--soft)}
@@ -61,9 +63,9 @@ button{font:inherit;cursor:pointer}
 .item .meta{font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 12px}
 .item .meta b{color:var(--ink)}
 .item p{margin:4px 0 0}
-.more{margin-top:12px;border:1px solid var(--ink);background:#fff;border-radius:6px;padding:10px 16px;font-weight:600}
+.more{color:var(--ink);margin-top:12px;border:1px solid var(--ink);background:var(--card);border-radius:6px;padding:10px 16px;font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:12px}
-.card{color:var(--ink);font:inherit;border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;background:#fff;text-align:left}
+.card{color:var(--ink);font:inherit;border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--card);text-align:left}
 .card:hover,.card:focus-visible{border-color:var(--ink);outline:none}
 .who{display:flex;gap:12px;align-items:center}
 .who img,.ph{width:64px;height:64px;border-radius:50%;object-fit:cover;background:var(--soft);flex:none;display:grid;place-items:center;font-weight:800;color:#888}
@@ -93,7 +95,7 @@ td.n,th.n{text-align:right}
 .yr i{display:block}
 .yr em{font-style:normal;font-size:12px;text-align:center;color:var(--mut);position:absolute;bottom:-22px;left:0;right:0}
 .yr strong{font-size:12px;text-align:center;font-variant-numeric:tabular-nums}
-dialog{border:0;border-radius:12px;padding:0;width:min(760px,94vw);max-height:88vh}
+dialog{background:var(--bg);color:var(--ink);border:0;border-radius:12px;padding:0;width:min(760px,94vw);max-height:88vh}
 dialog::backdrop{background:rgba(0,0,0,.55)}
 .dlg{padding:22px;overflow:auto;max-height:88vh}
 .x{float:right;border:0;background:var(--soft);border-radius:6px;padding:8px 12px;min-height:40px}
@@ -101,10 +103,13 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 details{border-top:1px solid var(--line);padding:12px 0}
 summary{font-weight:700;cursor:pointer}
 .empty{padding:20px 0;color:var(--mut)}
+.mode{display:flex;gap:4px;background:#222;border-radius:8px;padding:4px}
+.mode button{flex:1;border:0;background:transparent;color:#ccc;border-radius:6px;padding:8px 6px;font-weight:600;min-height:40px}
+.mode button[aria-pressed=true]{background:#fff;color:#111}
 .btools{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;margin:6px 0}
 @media(max-width:900px){.btools{top:56px}}
-.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--soft);color:#333}
-.badge.ok{background:#111;color:#fff}.badge.no{background:var(--acc);color:#fff}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--ink)}
+.badge.ok{background:var(--inv);color:var(--invink)}.badge.no{background:var(--acc);color:#fff}
 .vt{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;margin-top:6px}
 .vt .N{color:var(--acc);font-weight:700}.vt .X,.vt .A{color:var(--mut)}
 .shead{border:1px solid var(--line);border-radius:10px;padding:14px;margin:6px 0 14px}
@@ -119,6 +124,7 @@ summary{font-weight:700;cursor:pointer}
  .row{grid-template-columns:minmax(0,1fr) 46px}.row .nm{grid-column:1/-1}
 }
 </style>
+<script>try{const m=localStorage.getItem("rh-mode")||"auto";document.documentElement.dataset.mode=m==="auto"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):m}catch(e){}</script>
 </head>
 <body>
 <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
@@ -126,6 +132,7 @@ summary{font-weight:700;cursor:pointer}
  <div><div class="brand">Radar Observa <span>Horizonte</span></div><div class="tag">A Câmara de Horizonte, vereador por vereador</div></div>
  <div><label for="leg">Mandato (legislatura)</label><select id="leg"></select></div>
  <div><label for="ano">Ano</label><select id="ano"></select></div>
+ <div><label id="modelbl">Aparência</label><div class="mode" role="group" aria-labelledby="modelbl"><button data-m="light">Claro</button><button data-m="dark">Escuro</button><button data-m="auto">Auto</button></div></div>
  <ul id="menu">
   <li><a href="#inicio">Comece por aqui</a></li>
   <li><a href="#bairro">O que pediram pelo seu bairro?</a></li>
@@ -461,6 +468,14 @@ function historico(){
 function all(){anos();inicio();bairroChips();bairroList();setMap();problema();homenagem();partidos();vereadores();sessoesSel();sessoes();votos();historico()}
 $("leg").addEventListener("change",e=>{leg=+e.target.value;ano="";try{localStorage.setItem("rh-leg",leg);localStorage.setItem("rh-ano","")}catch(x){}bsel="";all()});
 $("ano").addEventListener("change",e=>{ano=e.target.value;try{localStorage.setItem("rh-ano",ano)}catch(x){}bsel="";all()});
+
+/* modo claro/escuro */
+const mq=matchMedia("(prefers-color-scheme: dark)");
+let mode="auto";try{mode=localStorage.getItem("rh-mode")||"auto"}catch(e){}
+function applyMode(){document.documentElement.dataset.mode=mode==="auto"?(mq.matches?"dark":"light"):mode;document.querySelectorAll(".mode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mode))}
+document.querySelector(".mode").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.m;try{localStorage.setItem("rh-mode",mode)}catch(x){}applyMode()});
+mq.addEventListener("change",()=>{if(mode==="auto")applyMode()});
+applyMode();
 
 /* nav */
 const links=[...document.querySelectorAll("#menu a")];
