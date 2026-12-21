@@ -76,6 +76,25 @@ button{font:inherit;cursor:pointer}
 .stats b{display:block;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
 .stats span{font-size:12px;color:var(--mut)}
 .warn{color:var(--acc)}
+.pods{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pod{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--card)}
+.pod h3{margin:0 0 4px}.pod .sub{margin:0 0 14px;color:var(--mut);font-size:.9rem}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:8px}
+.step{background:none;border:0;padding:0;font:inherit;color:var(--ink);display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;cursor:pointer;min-width:0}
+.step img,.step .ph{width:64px;height:64px;border-radius:50%;object-fit:cover;background:var(--soft);display:grid;place-items:center;font-weight:800;color:#888;border:3px solid var(--line)}
+.step.p1 img,.step.p1 .ph{width:84px;height:84px}
+.step .nm{font-weight:700;font-size:.9rem;line-height:1.2;overflow-wrap:anywhere}.step .pt{font-size:.78rem;color:var(--mut)}
+.step .bk{width:100%;border-radius:8px 8px 0 0;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;padding:8px 4px;color:#fff}
+.step .bk b{font-size:1.6rem;line-height:1}.step .bk span{font-size:.75rem;opacity:.9}.step .bk i{font-style:normal;font-weight:800;font-size:.8rem;margin-bottom:4px}
+.step.p1 .bk{min-height:150px}.step.p2 .bk{min-height:118px}.step.p3 .bk{min-height:92px}
+.pod.bad .p1 .bk{background:#b0001e}.pod.bad .p2 .bk{background:#d8324f}.pod.bad .p3 .bk{background:#e86a80}
+.pod.good .p1 .bk{background:#1b7f3b}.pod.good .p2 .bk{background:#33a05a}.pod.good .p3 .bk{background:#62bb81}
+.pod.bad .p1 img,.pod.bad .p1 .ph{border-color:#b0001e}.pod.good .p1 img,.pod.good .p1 .ph{border-color:#1b7f3b}
+.pod .tag{display:inline-block;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:99px;margin-bottom:2px;white-space:nowrap}
+.pod.bad .tag{background:#b0001e;color:#fff}.pod.good .tag{background:#1b7f3b;color:#fff}
+.pod .rest{margin:12px 0 0;font-size:.85rem;color:var(--mut)}
+@media(max-width:900px){.pods{grid-template-columns:1fr}}
+
 .rows{display:flex;flex-direction:column;gap:10px;margin-top:14px}
 .row{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr) 52px;gap:10px;align-items:center}
 .row .nm{font-weight:600;font-size:15px}
@@ -138,6 +157,7 @@ summary{font-weight:700;cursor:pointer}
   <li><a href="#bairro">O que pediram pelo seu bairro?</a></li>
   <li><a href="#problema">O problema que não some</a></li>
   <li><a href="#homenagem">Homenagem ou trabalho?</a></li>
+  <li><a href="#podio">Pódio</a></li>
   <li><a href="#vereadores">Os vereadores</a></li>
   <li><a href="#sessoes">As sessões</a></li>
   <li><a href="#votos">Quem votou "não"</a></li>
@@ -176,6 +196,14 @@ summary{font-weight:700;cursor:pointer}
  <p class="lead">Tudo o que cada vereador assinou, separado pelo tipo e pelas palavras do texto oficial, com a mesma regra para todos.</p>
  <div class="legend"><span class="c-lei">Projetos de lei</span><span class="c-ped">Pedidos à Prefeitura</span><span class="c-hom">Homenagens, títulos e nomes de rua</span><span class="c-out">Outros</span></div>
  <div class="rows" id="hrows"></div>
+</section>
+
+<section id="podio">
+ <h2 id="ptitle">Pódio</h2>
+ <div class="pods">
+  <div class="pod bad"><h3>Mais faltas</h3><p class="sub">Quem mais faltou às sessões. Licenças (4 ou mais faltas seguidas) não entram. No empate, fica à frente quem faltou a uma parte maior das sessões.</p><div class="steps" id="pfaltas"></div><p class="rest" id="rfaltas"></p></div>
+  <div class="pod good"><h3>Mais projetos de lei</h3><p class="sub">Quem mais apresentou projetos de lei, como autor ou coautor.</p><div class="steps" id="pleis"></div><p class="rest" id="rleis"></p></div>
+ </div>
 </section>
 
 <section id="vereadores">
@@ -361,6 +389,25 @@ function partidos(){
  if(ps.includes(cur))$("vp").value=cur;
 }
 const foto=v=>v.foto?`<img src="${esc(v.foto)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ph',textContent:'${esc(v.nome[0])}'}))">`:`<span class="ph">${esc(v.nome[0])}</span>`;
+function podio(){
+ const vv=legV().filter(v=>v.sessoes>0||v.leis>0);
+ $("ptitle").textContent="Pódio "+per();
+ const pct=v=>v.sessoes?Math.round(100*v.faltas/v.sessoes):0;
+ const draw=(id,rid,key,sort,lab,tag1,unit)=>{
+  const all=vv.filter(v=>v[key]>0).sort(sort),r=all.slice(0,3);
+  if(!r.length){$(id).innerHTML=`<p class="empty" style="grid-column:1/-1">Ninguém com ${lab} neste período.</p>`;$(rid).textContent="";return}
+  const pos=[1,0,2].filter(i=>r[i]);
+  $(id).innerHTML=pos.map(i=>{const v=r[i],n=i+1,tie=all.some((o,j)=>j!==i&&o[key]===v[key]);
+   return `<button class="step p${n}" data-id="${v.id}" title="Ver detalhes">${n===1?`<span class="tag">${v.sexo==="F"?tag1.replace("Campeão","Campeã"):tag1}</span>`:""}${foto(v)}<span class="nm">${esc(v.nome)}</span><span class="pt">${esc(v.partido||"sem partido")}</span>
+   <span class="bk"><i>${n}º lugar${tie?" (empate)":""}</i><b>${v[key]}</b><span>${unit(v)}</span></span></button>`}).join("");
+  const nx=all.slice(3,6);
+  $(rid).textContent=nx.length?"Depois: "+nx.map((v,i)=>`${i+4}º ${v.nome} (${v[key]})`).join(", ")+".":"";
+ };
+ draw("pfaltas","rfaltas","faltas",(a,b)=>b.faltas-a.faltas||pct(b)-pct(a)||a.nome.localeCompare(b.nome),"faltas","Campeão de faltas",v=>`faltas em ${v.sessoes} sessões · ${pct(v)}%`);
+ draw("pleis","rleis","leis",(a,b)=>b.leis-a.leis||a.nome.localeCompare(b.nome),"projetos de lei","Campeão de leis",v=>v.leis===1?"projeto de lei":"projetos de lei");
+}
+$("podio").addEventListener("click",e=>{const c=e.target.closest(".step");if(c)detalhe(+c.dataset.id)});
+
 function vereadores(){
  const q=norm($("vq").value),p=$("vp").value,o=$("vo").value;
  let vv=legV().filter(v=>norm(v.nome+" "+v.completo).includes(q)&&(!p||v.partido===p));
@@ -465,7 +512,7 @@ function historico(){
  $("years").innerHTML=yk.map(y=>{const o=ys[y],t=o.lei+o.pedido+o.homenagem;return `<div class="yr" title="${y}: ${o.lei} leis, ${o.pedido} pedidos, ${o.homenagem} homenagens"><strong>${t}</strong>${[["hom",o.homenagem],["ped",o.pedido],["lei",o.lei]].map(([k,n])=>`<i class="c-${k}" style="height:${(n/max*85).toFixed(1)}%;background:var(--c)"></i>`).join("")}<em>${y}</em></div>`}).join("");
 }
 
-function all(){anos();inicio();bairroChips();bairroList();setMap();problema();homenagem();partidos();vereadores();sessoesSel();sessoes();votos();historico()}
+function all(){anos();inicio();bairroChips();bairroList();setMap();problema();homenagem();partidos();podio();vereadores();sessoesSel();sessoes();votos();historico()}
 $("leg").addEventListener("change",e=>{leg=+e.target.value;ano="";try{localStorage.setItem("rh-leg",leg);localStorage.setItem("rh-ano","")}catch(x){}bsel="";all()});
 $("ano").addEventListener("change",e=>{ano=e.target.value;try{localStorage.setItem("rh-ano",ano)}catch(x){}bsel="";all()});
 
