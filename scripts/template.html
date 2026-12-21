@@ -27,7 +27,7 @@ nav li a{display:block;padding:10px 12px;border-radius:6px;text-decoration:none;
 nav li a:hover,nav li a:focus-visible{background:#262626;outline:none;color:#fff}
 nav li a.on{background:var(--acc);color:#fff}
 nav .foot{margin-top:auto;font-size:12px;color:#888}
-.burger{display:none}
+.burger{display:none}.mbar{display:none}
 main{margin-left:var(--w);padding:0 clamp(16px,4vw,48px) 80px;max-width:calc(1240px + var(--w))}
 section{padding:48px 0 32px;border-bottom:1px solid var(--line)}
 h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:800;font-stretch:112%;margin:0 0 14px;max-width:18ch}
@@ -126,7 +126,7 @@ summary{font-weight:700;cursor:pointer}
 .mode button{flex:1;border:0;background:transparent;color:#ccc;border-radius:6px;padding:8px 6px;font-weight:600;min-height:40px}
 .mode button[aria-pressed=true]{background:#fff;color:#111}
 .btools{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;margin:6px 0}
-@media(max-width:900px){.btools{top:56px}}
+@media(max-width:900px){.btools{top:60px}}
 .badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--ink)}
 .badge.ok{background:var(--inv);color:var(--invink)}.badge.no{background:var(--acc);color:#fff}
 .vt{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;margin-top:6px}
@@ -137,8 +137,21 @@ summary{font-weight:700;cursor:pointer}
 @media(max-width:900px){
  nav{transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 40px rgba(0,0,0,.4)}
  nav.open{transform:none}
- .burger{display:flex;position:fixed;top:10px;left:10px;z-index:30;background:#111;color:#fff;border:0;border-radius:8px;padding:10px 14px;font-weight:700;min-height:44px;align-items:center}
- main{margin-left:0;padding-top:50px}
+ .mbar{display:flex;position:fixed;top:0;left:0;right:0;height:60px;z-index:25;background:var(--side);color:#fff;align-items:center;padding:0 12px 0 92px;font-weight:800;font-size:17px;letter-spacing:-.01em;box-shadow:0 1px 0 rgba(255,255,255,.08)}
+ .mbar span{color:var(--acc)}
+ .burger{display:flex;position:fixed;top:8px;left:10px;z-index:30;background:#262626;color:#fff;border:0;border-radius:8px;padding:10px 14px;font-weight:700;min-height:44px;align-items:center}
+ nav{z-index:40;width:min(var(--w),86vw)}
+ .burger[aria-expanded=true]{z-index:45;left:auto;right:10px;background:var(--acc)}
+ .shade{display:block;position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s}
+ .shade.on{opacity:1;pointer-events:auto}
+ main{margin-left:0;padding-top:60px}
+ html{scroll-padding-top:72px}
+ .scroll th,.scroll td{white-space:nowrap}
+ .scroll{margin:0 -16px;padding:0 16px}
+ .tools select,.tools input{flex:1 1 100%}
+ .kpi b{font-size:clamp(28px,9vw,40px)}
+ .dlg{padding:16px}dialog{width:100vw;max-width:100vw;max-height:92vh;margin:auto 0 0;border-radius:14px 14px 0 0}
+
  .bairro{grid-template-columns:1fr}.map{position:relative;height:50vh}
  .row{grid-template-columns:minmax(0,1fr) 46px}.row .nm{grid-column:1/-1}
 }
@@ -157,7 +170,9 @@ summary{font-weight:700;cursor:pointer}
 <script>try{const m=localStorage.getItem("rh-mode")||"auto";document.documentElement.dataset.mode=m==="auto"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):m}catch(e){}</script>
 </head>
 <body>
+<div class="mbar" aria-hidden="true">Radar Observa&nbsp;<span>Horizonte</span></div>
 <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
+<div class="shade" id="shade"></div>
 <nav id="nav" aria-label="Seções">
  <div><div class="brand">Radar Observa <span>Horizonte</span></div><div class="tag">A Câmara de Horizonte, vereador por vereador</div></div>
  <div><label for="leg">Mandato (legislatura)</label><select id="leg"></select></div>
@@ -562,8 +577,11 @@ applyMode();
 const links=[...document.querySelectorAll("#menu a")];
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))})},{rootMargin:"-30% 0px -60% 0px"});
 document.querySelectorAll("main section").forEach(s=>io.observe(s));
-$("burger").addEventListener("click",()=>{const o=$("nav").classList.toggle("open");$("burger").setAttribute("aria-expanded",o)});
-links.forEach(a=>a.addEventListener("click",()=>{$("nav").classList.remove("open");$("burger").setAttribute("aria-expanded",false)}));
+const navSet=o=>{$("nav").classList.toggle("open",o);$("shade").classList.toggle("on",o);$("burger").setAttribute("aria-expanded",o);$("burger").textContent=o?"Fechar":"Menu"};
+$("burger").addEventListener("click",()=>navSet(!$("nav").classList.contains("open")));
+$("shade").addEventListener("click",()=>navSet(false));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("nav").classList.contains("open"))navSet(false)});
+links.forEach(a=>a.addEventListener("click",()=>navSet(false)));
 all();
 }
 </script>
