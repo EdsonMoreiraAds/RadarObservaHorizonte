@@ -59,7 +59,8 @@ button{font:inherit;cursor:pointer}
 .mapcard a{position:static!important;background:var(--acc)!important;font-size:16px!important;padding:12px 18px!important}
 .map a{position:absolute;right:10px;bottom:22px;background:var(--navy);color:#fff;padding:8px 12px;border-radius:6px;text-decoration:none;font-size:14px;font-weight:600}
 .list{display:flex;flex-direction:column}
-.item{padding:12px 0;border-bottom:1px solid var(--line)}
+.item{padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:0 0 10px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.list,.rest{margin-top:10px}.more.fold{display:block;margin:4px 0 14px}
 .item .meta{font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 12px}
 .item .meta b{color:var(--ink)}
 .item p{margin:4px 0 0}
@@ -421,6 +422,11 @@ $("foot").textContent="Dados atualizados em "+gerado+". Última sessão no SAPL:
 const authors=m=>m.p.map(p=>pname[p]||"").filter(Boolean).concat(m.x).join(", ");
 const link=m=>`${SAPL}/materia/${m.id}`;
 const badge=r=>r?`<span class="badge ${/^Aprovado|Veto Mantido/.test(r)?"ok":/Rejeitado/.test(r)?"no":""}">${esc(r)}</span>`:"";
+const FOLD=new Map();let foldN=0;
+function fold(arr,n=5){if(arr.length<=n)return arr.join("");const id="f"+(++foldN);FOLD.set(id,arr.slice(n));const k=arr.length-n;return arr.slice(0,n).join("")+`<div class="rest" id="${id}" hidden></div><button type="button" class="more fold" data-f="${id}" data-n="${k}" aria-expanded="false">Ver ${k>1?"os outros "+k:"mais 1"}</button>`}
+document.addEventListener("click",e=>{const b=e.target.closest("button.fold");if(!b)return;const r=document.getElementById(b.dataset.f);if(!r)return;const k=+b.dataset.n;
+ if(r.hidden){if(!r.dataset.done){r.innerHTML=(FOLD.get(b.dataset.f)||[]).join("");r.dataset.done=1;FOLD.delete(b.dataset.f)}r.hidden=false;b.textContent="Recolher";b.setAttribute("aria-expanded","true")}
+ else{r.hidden=true;b.textContent="Ver "+(k>1?"os outros "+k:"mais 1");b.setAttribute("aria-expanded","false");b.scrollIntoView({block:"nearest"})}});
 const itemHTML=m=>`<div class="item"><div class="meta"><b>${esc(m.t)} nº ${esc(m.n)}/${esc(m.a)}</b>${badge(m.res)}<span>${fdate(m.d)}</span><span>${esc(authors(m))}</span>${m.b.length?`<span>${esc(m.b.join(", "))}</span>`:""}</div><p>${esc(m.e)} <a href="${link(m)}" target="_blank" rel="noopener" class="small">ficha oficial</a></p></div>`;
 
 const per=()=>ano?"em "+ano:"no mandato "+D.legs[leg].nome;
@@ -467,8 +473,8 @@ function bairroList(){
  if(q)mm=mm.filter(m=>norm(m.e).includes(q));
  mm.sort((a,b)=>b.d.localeCompare(a.d));
  $("bcount").textContent=fmt(mm.length)+" pedidos "+per()+(bsel?" citando "+bsel:"")+(q?" com “"+$("bq").value.trim()+"”":"")+".";
- $("blist").innerHTML=mm.slice(0,bshow).map(itemHTML).join("")||`<p class="empty">Nenhum pedido encontrado.</p>`;
- $("bmore").hidden=mm.length<=bshow;
+ $("blist").innerHTML=fold(mm.map(itemHTML))||`<p class="empty">Nenhum pedido encontrado.</p>`;
+ $("bmore").hidden=true;
 }
 const EMBED=__EMBED__;
 function setMap(){
@@ -502,7 +508,7 @@ function problema(){
   v.sort((a,b)=>a.d.localeCompare(b.d));
   const nome=r.replace(/\b\w/g,c=>c.toUpperCase());
   const bs=[...new Set(v.flatMap(m=>m.b))].join(", ");
-  return `<details><summary>${esc(nome)} — ${v.length} pedidos${bs?" · "+esc(bs):""}</summary>${v.map(itemHTML).join("")}</details>`}).join("")||`<p class="empty">Nenhuma rua com pedido repetido nesta legislatura.</p>`;
+  return `<details><summary>${esc(nome)} — ${v.length} pedidos${bs?" · "+esc(bs):""}</summary>${fold(v.map(itemHTML))}</details>`}).join("")||`<p class="empty">Nenhuma rua com pedido repetido nesta legislatura.</p>`;
 }
 
 /* homenagem */
@@ -618,7 +624,7 @@ function prefeito(){
  $("ppkpis").innerHTML=`<span><b>${all.length}</b>projetos enviados</span><span><b>${ap}</b>aprovados</span><span><b>${all.filter(m=>!m.res).length}</b>sem resultado registrado</span><span><b>${vt}</b>vetos</span>`+(autor?`<span class="small mut" style="border:0;background:none;padding:10px 0">Autor no sistema da Câmara: ${esc(autor)}</span>`:"");
  const q=norm($("ppq").value.trim());
  const lst=q?all.filter(m=>norm(m.e+" "+m.t+" "+m.n).includes(q)):all;
- $("pplist").innerHTML=lst.slice(0,ppShow).map(itemHTML).join("")+(lst.length>ppShow?`<button class="more" id="ppmore">Mostrar mais (${lst.length-ppShow})</button>`:"")||`<p class="empty">Nenhum projeto da Prefeitura neste período.</p>`;
+ $("pplist").innerHTML=fold(lst.map(itemHTML))||`<p class="empty">Nenhum projeto da Prefeitura neste período.</p>`;
  const mb=$("ppmore");if(mb)mb.onclick=()=>{ppShow+=30;prefeito()};
 }
 $("ppq").addEventListener("input",()=>{ppShow=30;prefeito()});
@@ -638,7 +644,7 @@ function drawDlg(){
   </div>
   ${nao.length?`<h3 style="margin-top:16px">Votou "não" em</h3>${nao.map(n=>`<div class="item"><div class="meta"><b>${esc(n.tt)}</b><span>${fdate(n.d)}</span><span>Resultado: ${esc(n.res)}</span></div><p>${esc(n.e)}</p></div>`).join("")}`:""}
   <div class="tabs">${["todos","lei","pedido","homenagem","outro"].map(k=>`<button class="chip" data-k="${k}" aria-pressed="${k===dcls}">${k==="todos"?"Tudo":CLS[k]}<i>${k==="todos"?mm.length:mm.filter(m=>m.c===k).length}</i></button>`).join("")}</div>
-  <div class="list">${lst.slice(0,150).map(itemHTML).join("")||`<p class="empty">Nada nesta categoria.</p>`}</div>
+  <div class="list">${fold(lst.map(itemHTML))||`<p class="empty">Nada nesta categoria.</p>`}</div>
   <p class="small mut"><a href="${SAPL}/parlamentar/${v.id}" target="_blank" rel="noopener">Ficha oficial na Câmara</a></p>`;
  $("dx").onclick=()=>$("dlg").close();
  $("dlgc").querySelector(".tabs").onclick=e=>{const b=e.target.closest("button");if(b){dcls=b.dataset.k;drawDlg()}};
@@ -671,8 +677,8 @@ function sessoes(){
  }else $("shead").innerHTML="";
  const rows=[];ss.forEach(x=>x.it.forEach(i=>{if((!r||(i.r||"Sem resultado registrado")===r)&&(!q||norm(i.t+" "+i.e).includes(q)))rows.push([i,x])}));
  $("scount").textContent=fmt(rows.length)+" itens"+(sid?" nesta sessão":" "+per())+(r?" com resultado “"+r+"”":"")+".";
- $("slist").innerHTML=rows.slice(0,sid?999:sshow).map(([i,x])=>sItem(i,x,!sid)).join("")||`<p class="empty">Nada encontrado.</p>`;
- $("smore").hidden=sid||rows.length<=sshow;
+ $("slist").innerHTML=(sid?rows.map(([i,x])=>sItem(i,x,!sid)).join(""):fold(rows.map(([i,x])=>sItem(i,x,!sid))))||`<p class="empty">Nada encontrado.</p>`;
+ $("smore").hidden=true;
 }
 $("ss").addEventListener("change",()=>{sshow=40;sessoes()});
 $("sr").addEventListener("change",()=>{sshow=40;sessoes()});
@@ -684,7 +690,7 @@ function votos(){
  const nn=D.nao.filter(n=>n.l===leg&&(!ano||n.d.slice(0,4)===ano)).sort((a,b)=>b.d.localeCompare(a.d));
  const vv=legV(),tot=vv.reduce((s,v)=>s+v.sim+v.nao+v.abst,0);
  $("vlead").textContent=`De ${fmt(tot)} votos nominais registrados ${per()}, ${nn.length} foram "não". A lista abaixo mostra cada um.`;
- $("nlist").innerHTML=nn.map(n=>`<div class="item"><div class="meta"><b>${esc(pname[n.p]||"")}</b><span>${fdate(n.d)}</span><span>${esc(n.tt)}</span><span>Resultado: ${esc(n.res)}</span></div><p>${esc(n.e)}${n.m?` <a class="small" href="${SAPL}/materia/${n.m}" target="_blank" rel="noopener">ficha oficial</a>`:""}</p></div>`).join("")||`<p class="empty">Nenhum voto "não" registrado.</p>`;
+ $("nlist").innerHTML=fold(nn.map(n=>`<div class="item"><div class="meta"><b>${esc(pname[n.p]||"")}</b><span>${fdate(n.d)}</span><span>${esc(n.tt)}</span><span>Resultado: ${esc(n.res)}</span></div><p>${esc(n.e)}${n.m?` <a class="small" href="${SAPL}/materia/${n.m}" target="_blank" rel="noopener">ficha oficial</a>`:""}</p></div>`))||`<p class="empty">Nenhum voto "não" registrado.</p>`;
 }
 
 /* historico */
@@ -746,16 +752,16 @@ $("ekpis").innerHTML=[["hi","Total",mi(tot),"pagos a Horizonte em emendas federa
 const rows=(arr,cls)=>{const max=arr[0]?arr[0].v:1;return arr.map(r=>`<div class="row"><span class="nm"><button data-a="${esc(r.autor)}">${esc(r.autor)}</button><small>${esc(r.cat==="Deputado federal"?"Deputado(a) federal":r.cat)} · ${r.n} emenda${r.n>1?"s":""}</small></span><div class="ebar ${cls}" style="width:${Math.max(.6,r.v/max*100).toFixed(1)}%"></div><span class="tot">${mi(r.v)}</span></div>`).join("")};
 $("erank").innerHTML=rows(R,"");$("ecol").innerHTML=rows(C,"col");
 $("ea").innerHTML=`<option value="">Todos os autores</option>`+[...R,...C].map(r=>`<option>${esc(r.autor)}</option>`).join("");
-let lim=15;
+let lim=5;
 function draw(){const a=$("ea").value,q=$("eq").value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
  const m=L.filter(e=>(!a||e.autor===a)&&(!q||e.obj.join(" ").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").includes(q)));
  const s=m.reduce((x,e)=>x+e.v,0);
  $("ecount").textContent=m.length+" emenda"+(m.length===1?"":"s")+", "+brl(s)+" pagos"+(a?" de "+a:"")+".";
  $("elist").innerHTML=m.slice(0,lim).map(e=>`<div class="item"><div class="meta"><b>${esc(e.autor)}</b><span>${esc(e.tipo.replace("Emenda Individual - ","Individual, ").replace("Transferências","transferência"))}</span><span>${Object.keys(e.anos).join(", ")}</span><span>${esc(e.fav.map(f=>f.startsWith("FUNDO MUNICIPAL DE SAUDE")?"Fundo Municipal de Saúde":f.startsWith("MUNICIPIO DE")?"Prefeitura":f).join(", "))}</span>${e.cod!=="Sem informação"?`<span>Emenda ${esc(e.cod)}</span>`:""}<b>${brl(e.v)}</b></div><p>${e.obj.length?e.obj.map(esc).join("<br>"):'<span class="mut">O sistema não informa o objeto desta emenda.</span>'}</p></div>`).join("");
- $("emore").hidden=m.length<=lim}
-$("ea").addEventListener("change",()=>{lim=15;draw()});$("eq").addEventListener("input",()=>{lim=15;draw()});
-$("emore").addEventListener("click",()=>{lim+=30;draw()});
-document.querySelectorAll(".erows").forEach(el=>el.addEventListener("click",ev=>{const b=ev.target.closest("button[data-a]");if(!b)return;$("ea").value=b.dataset.a;$("eq").value="";lim=15;draw();$("ea").scrollIntoView({block:"center"})}));
+ $("emore").hidden=m.length<=5;$("emore").textContent=lim>5?"Recolher":"Ver "+(m.length-5>1?"os outros "+(m.length-5):"mais 1")}
+$("ea").addEventListener("change",()=>{lim=5;draw()});$("eq").addEventListener("input",()=>{lim=5;draw()});
+$("emore").addEventListener("click",()=>{lim=lim>5?5:1e9;draw();if(lim===5)$("emore").scrollIntoView({block:"nearest"})});
+document.querySelectorAll(".erows").forEach(el=>el.addEventListener("click",ev=>{const b=ev.target.closest("button[data-a]");if(!b)return;$("ea").value=b.dataset.a;$("eq").value="";lim=5;draw();$("ea").scrollIntoView({block:"center"})}));
 draw();
 })();
 </script>
