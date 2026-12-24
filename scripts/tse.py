@@ -17,7 +17,8 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 B = "https://cdn.tse.jus.br/estatistica/sead/odsele/"
 WORK = "/tmp/radar/tse"
-UE = "HORIZONTE"
+CID = json.load(open(os.path.join(RAIZ, "cidades", os.environ.get("CIDADE", "horizonte") + ".json"), encoding="utf-8"))
+UE = CID.get("tse_ue", "HORIZONTE")
 ARQ = {"cand": "consulta_cand/consulta_cand_2024.zip",
        "comp": "consulta_cand_complementar/consulta_cand_complementar_2024.zip",
        "bens": "bem_candidato/bem_candidato_2024.zip",
@@ -65,8 +66,8 @@ def linhas(chave):
 
 
 def main():
-    data = json.load(open("/tmp/radar/data.json"))
-    sapl = {norm(v["completo"]): v for v in data["vereadores"] if v["l"] == 11}
+    data = json.load(open(os.path.join(os.path.dirname(CID["raw"]), "data.json")))
+    sapl = {norm(v["completo"]): v for v in data["vereadores"] if v["l"] == CID.get("legs", [11])[0]}
     cand = {x["SQ_CANDIDATO"]: x for x in linhas("cand") if x["NM_UE"] == UE}
     comp = {x["SQ_CANDIDATO"]: x for x in linhas("comp") if x["SQ_CANDIDATO"] in cand}
     votos = collections.Counter()
@@ -107,7 +108,10 @@ def main():
     gerado = next(iter(cand.values()))["DT_GERACAO"]
     res = {"fonte": "Dados abertos do TSE, eleições municipais de 2024", "gerado_tse": gerado,
            "candidatos": sorted(out, key=lambda o: (o["cargo"], -o["votos"]))}
-    json.dump(res, open(os.path.join(RAIZ, "data", "tse.json"), "w"), ensure_ascii=False, indent=1)
+    fix = CID.get("nomes_tse", {})  # acentos que o arquivo do TSE não traz
+    for o in res["candidatos"]:
+        o["urna"], o["nome"] = fix.get(o["urna"], o["urna"]), fix.get(o["nome"], o["nome"])
+    json.dump(res, open(os.path.join(RAIZ, CID.get("dados", "data"), "tse.json"), "w"), ensure_ascii=False, indent=1)
     print(len(out), "candidatos; sem par no TSE:", faltam)
 
 

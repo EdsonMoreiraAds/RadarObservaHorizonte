@@ -393,7 +393,7 @@ summary{font-weight:700;cursor:pointer}
  <div class="list" id="elist"></div>
  <button class="more" id="emore" hidden>Mostrar mais</button>
  <div class="enote">
-  <p><b>E os deputados estaduais?</b> Ficaram de fora porque o portal do Governo do Ceará não permite baixar esses dados de forma automática. No Ceará a emenda estadual não é obrigatória e vale perto de R$ 1,6 milhão por deputado por ano, bem menos que as federais. Em 2022, Horizonte não recebeu nenhuma.</p>
+  <p><b>E os deputados estaduais?</b> Ficaram de fora porque o portal do Governo do Ceará não permite baixar esses dados de forma automática. No Ceará a emenda estadual não é obrigatória e vale perto de R$ 1,6 milhão por deputado por ano, bem menos que as federais.<span data-so="horizonte"> Em 2022, Horizonte não recebeu nenhuma.</span></p>
   <p><b>Através de quem?</b> Nenhum sistema oficial registra qual vereador ou liderança local pediu a emenda. O governo anota só o parlamentar autor e quem recebeu o dinheiro (Prefeitura ou Fundo de Saúde).</p>
  </div>
 </section>
@@ -407,7 +407,7 @@ summary{font-weight:700;cursor:pointer}
  <details><summary>Sessões e resultados</summary><p>Cada sessão mostra as matérias do Expediente e da Ordem do Dia, com o resultado registrado pela Câmara (aprovado, rejeitado, lido, retirado etc.) e o placar. "Sem resultado registrado" quer dizer que a matéria entrou na pauta mas o sistema não traz o desfecho.</p></details>
  <details><summary>Emendas parlamentares</summary><p>Vêm do arquivo de emendas do Portal da Transparência, da Controladoria-Geral da União. Conta o valor que foi de fato pago à Prefeitura de Horizonte, ao Fundo Municipal de Saúde e a associações da cidade, não o valor prometido. Empresas de Horizonte que venderam produtos pagos com emendas de outras cidades ficam de fora. O objeto vem do plano de trabalho ou do convênio de cada emenda, quando existe. Emendas de bancada, de comissão e de relator geral são coletivas e não dizem qual parlamentar indicou.</p></details>
  <details><summary>Votos</summary><p>Só votações nominais registradas no sistema. "Não votou" inclui ausência no momento da votação e o presidente da sessão, que em geral só vota para desempatar.</p></details>
- <details><summary>Salário</summary><p>O subsídio não vem pela API da Câmara. O valor mostrado é o fixado em lei para cada mandato, tirado do texto da lei no SAPL (Lei nº 1.578/2023 para 2025–2028; Projeto de Lei nº 46/2020 para 2021–2024). O valor pago mês a mês, com as correções anuais e os descontos de falta, fica no Portal da Transparência da Câmara e ainda não foi conferido aqui.</p></details>
+ <details><summary>Salário</summary><p id="msal"></p></details>
  <details><summary>Privacidade</summary><p>Este site não usa cookies, pixel de anúncio nem ferramenta de estatística de visitas, e não pede nenhum dado de quem visita. A página carrega a fonte do Google Fonts e o mapa do Google Maps, e esses serviços recebem o endereço de internet de quem abre a página, como acontece em qualquer site que os usa.</p></details>
  <details><summary>Atualização</summary><p>Os dados são baixados do SAPL todos os dias, de madrugada, por um robô no GitHub. A data da última atualização aparece no topo da página.</p></details>
  <details><summary>Achou um erro?</summary><p>Este é um protótipo independente, sem vínculo com a Câmara, a Prefeitura ou partidos. Se um número estiver errado, confira na ficha oficial e avise para corrigirmos.</p></details>
@@ -569,12 +569,14 @@ function podio(){
 }
 $("podio").addEventListener("click",e=>{const c=e.target.closest(".step");if(c)detalhe(+c.dataset.id)});
 
-const SAL={11:{v:"R$ 13.202,55",lei:"Lei nº 1.578/2023",url:"https://sapl.horizonte.ce.leg.br/media/sapl/public/normajuridica/2023/1643/lei_no_1.578_2023_cumprimento_estatuido.pdf",nota:"É o teto fixado em 2023 para 2025–2028, igual a 40% do salário de deputado estadual. Ele é corrigido todo ano pelo mesmo índice dos servidores da Prefeitura, e a Mesa Diretora pode fixar um valor menor se a receita não comportar."},
- 9:{v:"R$ 10.125,00",lei:"Projeto de Lei nº 46/2020",url:"https://sapl.horizonte.ce.leg.br/media/sapl/public/materialegislativa/2020/643/pl_0046-2020.pdf",nota:"Valor fixado em 2020 para 2021–2024. Na folha publicada pela Câmara em maio de 2024, os vereadores recebiam R$ 10.125,00 e o presidente, R$ 12.495,27."}};
+const CFG=__CFG__;
+const SAL=CFG.sal||{};
+(()=>{const ls=Object.entries(SAL).sort((a,b)=>b[0]-a[0]).map(([l,s])=>s.lei+" para "+(D.legs[l]?D.legs[l].nome.replace(/^.*\(|\).*$/g,"").replace(" - ","–"):""));
+ const el=document.getElementById("msal");if(el)el.textContent=ls.length?`O subsídio não vem pela API da Câmara. O valor mostrado é o fixado em lei para cada mandato, tirado do texto da lei no SAPL (${ls.join("; ")}). O valor pago mês a mês, com as correções anuais e os descontos de falta, fica no Portal da Transparência da Câmara e ainda não foi conferido aqui.`:"O subsídio dos vereadores não aparece aqui porque a lei que fixa o valor não foi encontrada no SAPL da Câmara. Ele pode ser consultado no Portal da Transparência da Câmara."})();
 function salario(){
  const s=SAL[leg];
  $("sal").hidden=!s; if(!s)return;
- $("sal").innerHTML=`<p>Salário (subsídio) de cada vereador: <b>${s.v}</b> por mês, pela <a href="${s.url}" target="_blank" rel="noopener">${s.lei}</a>.</p><p>${s.nota} Cada falta sem justificativa até a última sessão ordinária do mês é descontada em 1/30 do subsídio, segundo a mesma lei.</p>`;
+ $("sal").innerHTML=`<p>Salário (subsídio) de cada vereador: <b>${s.v}</b> por mês, pela <a href="${s.url}" target="_blank" rel="noopener">${s.lei}</a>.</p><p>${s.nota}</p>`;
 }
 function vereadores(){
  salario();
@@ -606,7 +608,7 @@ const brl=v=>"R$ "+Number(v).toLocaleString("pt-BR",{minimumFractionDigits:2,max
 const cnj=p=>p&&p.length===20?`${p.slice(0,7)}-${p.slice(7,9)}.${p.slice(9,13)}.${p.slice(13,14)}.${p.slice(14,16)}.${p.slice(16)}`:p||"";
 const tseDe=id=>TSE&&TSE.candidatos.find(c=>c.pid===id);
 const bensTxt=c=>c.bens.length?`${brl(c.bens_total)} (${c.bens.length} ${c.bens.length>1?"itens":"item"})`:c.declarou_bens?"nenhum bem listado":"declarou não ter bens";
-const resTxt=r=>r.replace(/^Eleito por qp$/i,"Eleito pelo quociente partidário").replace(/^Eleito por média$/i,"Eleito pela média");
+const resTxt=r=>r.replace(/^#nulo$/i,"Votos anulados (registro indeferido)").replace(/^Eleito por qp$/i,"Eleito pelo quociente partidário").replace(/^Eleito por média$/i,"Eleito pela média");
 function tseBox(c){
  if(!c)return"";
  return `<div class="tse"><h3>Na Justiça Eleitoral (eleição de 2024)</h3>
@@ -630,8 +632,8 @@ function tse(){
   </span></button>`}).join("");
  $("tsenota").textContent=`Fonte: dados abertos do TSE (cdn.tse.jus.br), arquivos gerados em ${TSE.gerado_tse}. Bens são os declarados pelo próprio candidato no registro, pelo valor que ele informou. Suplentes aparecem com o resultado de 2024 e entraram depois na Câmara.`;
 }
-const EXEC=["Nezinho Farias","Francisco César de Sousa"];
-const SALP={pref:"R$ 25.654,37",vice:"R$ 16.247,77",lei:"Lei nº 1.641/2024",url:"https://sapl.horizonte.ce.leg.br/media/sapl/public/normajuridica/2024/1748/lei_no_1.641_2024_-_subsidios_do_executivo.pdf"};
+const EXEC=CFG.exec||[];
+const SALP=CFG.salp||null;
 let ppShow=30;
 function prefeito(){
  if(TSE){
@@ -639,15 +641,15 @@ function prefeito(){
   const ep=P.find(c=>/^Eleito/.test(c.resultado)),ev=VI.find(c=>/^Eleito/.test(c.resultado));
   const card=(c,main,sal)=>c?`<div class="pcard ${main?"main":""}"><div class="hd">${c.foto?`<img class="av" src="${c.foto}" alt="Foto de ${esc(c.urna)}">`:`<span class="av">${esc(c.urna.replace(/^Dr\. /,"")[0])}</span>`}<span><b>${esc(c.urna)}</b><span>${esc(c.cargo)} · ${esc(c.partido)} · ${esc(c.nome)}</span></span></div>
    <dl><dt>Mandato</dt><dd>2025–2028${c.reeleicao?" (reeleito)":""}</dd>${c.votos?`<dt>Votos</dt><dd>${fmt(c.votos)} (${String(c.pct).replace(".",",")}% dos votos válidos)</dd>`:""}
-   <dt>Salário</dt><dd>${sal} por mês (<a href="${SALP.url}" target="_blank" rel="noopener">${SALP.lei}</a>)</dd>
+   ${SALP?`<dt>Salário</dt><dd>${sal} por mês (<a href="${SALP.url}" target="_blank" rel="noopener">${SALP.lei}</a>)</dd>`:""}
    ${c.idade_posse?`<dt>Idade na posse</dt><dd>${c.idade_posse} anos</dd>`:""}<dt>Escolaridade</dt><dd>${esc(c.instrucao)}</dd><dt>Ocupação declarada</dt><dd>${esc(c.ocupacao)}</dd>
    <dt>Registro no TSE</dt><dd><span class="ok-t">${esc(c.registro)}</span> · cassação: ${c.cassacao?esc(c.cassacao):"nenhuma registrada"}</dd>
    <dt>Bens declarados</dt><dd>${esc(bensTxt(c))}</dd></dl>
    ${c.bens.length?`<details><summary>Ver os bens (tipo e valor)</summary><ul>${c.bens.map(b=>`<li><span>${esc(b[0])}</span><b>${brl(b[1])}</b></li>`).join("")}</ul></details>`:""}
    <p class="small mut">Processo de registro nº ${esc(cnj(c.processo))}.${c.foto?" Foto do registro de candidatura no TSE.":""}</p></div>`:"";
-  $("pcards").innerHTML=card(ep,true,SALP.pref)+card(ev,false,SALP.vice);
+  $("pcards").innerHTML=card(ep,true,SALP&&SALP.pref)+card(ev,false,SALP&&SALP.vice);
   const max=Math.max(...P.map(c=>c.votos));
-  $("peleicao").innerHTML=P.map(c=>`<div class="row"><span class="nm">${esc(c.urna)} <small class="mut">${esc(c.partido)}</small></span><div class="bar" style="width:${(c.votos/max*100).toFixed(1)}%;height:22px;border-radius:4px;background:${/^Eleito/.test(c.resultado)?"#1b8dc2":"var(--mut)"}"></div><span>${String(c.pct).replace(".",",")}%</span></div>`).join("")+`<p class="small mut">Votos nominais válidos no 1º turno. Fonte: TSE.</p>`;
+  $("peleicao").innerHTML=P.filter(c=>c.resultado!=="#nulo").map(c=>`<div class="row"><span class="nm">${esc(c.urna)} <small class="mut">${esc(c.partido)}</small></span><div class="bar" style="width:${(c.votos/max*100).toFixed(1)}%;height:22px;border-radius:4px;background:${/^Eleito/.test(c.resultado)?"#1b8dc2":"var(--mut)"}"></div><span>${String(c.pct).replace(".",",")}%</span></div>`).join("")+`<p class="small mut">Votos nominais válidos no 1º turno. Fonte: TSE.</p>`;
  }
  const all=legM().filter(m=>m.x.some(x=>EXEC.includes(x))).sort((a,b)=>b.d.localeCompare(a.d));
  const autor=[...new Set(all.flatMap(m=>m.x.filter(x=>EXEC.includes(x))))].join(", ");

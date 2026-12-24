@@ -1,0 +1,304 @@
+{
+ "slug": "eusebio",
+ "nome": "Eusébio",
+ "raw": "/tmp/radar-eusebio/raw",
+ "sapl": "https://sapl.eusebio.ce.leg.br",
+ "saida": "eusebio/index.html",
+ "dados": "eusebio/data",
+ "legs": [
+  10,
+  9,
+  8
+ ],
+ "ct_parlamentar": 1,
+ "tipos": {
+  "lei": [
+   1,
+   5,
+   9
+  ],
+  "pdl": [
+   6
+  ],
+  "hom": [],
+  "ped": [
+   3,
+   8
+  ]
+ },
+ "tipos_sessao": [
+  1,
+  2,
+  5,
+  6
+ ],
+ "ibge": "2304285",
+ "tse_ue": "EUSÉBIO",
+ "emendas_mun": "EUSÉBIO",
+ "sal": {},
+ "salp": null,
+ "exec": [
+  "José Arimatéa Lima Barros Júnior"
+ ],
+ "bairros": [
+  [
+   "Timbu",
+   [
+    "timbu"
+   ]
+  ],
+  [
+   "Jabuti",
+   [
+    "jabuti",
+    "jobuti"
+   ]
+  ],
+  [
+   "Mangabeira",
+   [
+    "mangabeira"
+   ]
+  ],
+  [
+   "Encantada",
+   [
+    "encantada"
+   ]
+  ],
+  [
+   "Centro",
+   [
+    "bairro centro",
+    "no centro",
+    "do centro"
+   ]
+  ],
+  [
+   "Precabura",
+   [
+    "precabura"
+   ]
+  ],
+  [
+   "Guaribas",
+   [
+    "guaribas",
+    "guarivas"
+   ]
+  ],
+  [
+   "Coaçu",
+   [
+    "coacu"
+   ]
+  ],
+  [
+   "Olho D'Água",
+   [
+    "olho dagua",
+    "olho d'agua",
+    "olho d' agua",
+    "olho d agua"
+   ]
+  ],
+  [
+   "Santo Antônio",
+   [
+    "santo antonio"
+   ]
+  ],
+  [
+   "Parque Havaí",
+   [
+    "parque hawai",
+    "parque havai",
+    "parque hawaii"
+   ]
+  ],
+  [
+   "Tamatanduba",
+   [
+    "tamatanduba",
+    "tamatantuba"
+   ]
+  ],
+  [
+   "Lagoinha",
+   [
+    "lagoinha"
+   ]
+  ],
+  [
+   "Urucunema",
+   [
+    "urucunema"
+   ]
+  ],
+  [
+   "Coité",
+   [
+    "coite"
+   ]
+  ],
+  [
+   "Amador",
+   [
+    "amador"
+   ]
+  ],
+  [
+   "Cararu",
+   [
+    "cararu",
+    "caruru"
+   ]
+  ],
+  [
+   "Autódromo",
+   [
+    "autodromo"
+   ]
+  ],
+  [
+   "Pires Façanha",
+   [
+    "pires facanha"
+   ]
+  ],
+  [
+   "Santa Clara",
+   [
+    "santa clara"
+   ]
+  ],
+  [
+   "Vereda Tropical",
+   [
+    "vereda tropical"
+   ]
+  ],
+  [
+   "Novo Portugal",
+   [
+    "novo portugal",
+    "nova portugal"
+   ]
+  ],
+  [
+   "Maringá",
+   [
+    "maringa"
+   ]
+  ],
+  [
+   "River Park",
+   [
+    "river park",
+    "riverpark"
+   ]
+  ],
+  [
+   "Vila Nova",
+   [
+    "vila nova"
+   ]
+  ],
+  [
+   "Cidade de Deus",
+   [
+    "cidade de deus"
+   ]
+  ],
+  [
+   "Arisco",
+   [
+    "arisco"
+   ]
+  ],
+  [
+   "Parnamirim",
+   [
+    "parnamirim"
+   ]
+  ],
+  [
+   "Terral",
+   [
+    "terral"
+   ]
+  ],
+  [
+   "Cidade Alpha",
+   [
+    "cidade alpha",
+    "alphaville"
+   ]
+  ],
+  [
+   "Pedregulho",
+   [
+    "pedregulho"
+   ]
+  ],
+  [
+   "Hípica Park",
+   [
+    "hipica park"
+   ]
+  ],
+  [
+   "Parque Dom Pedro",
+   [
+    "parque dom pedro"
+   ]
+  ],
+  [
+   "Abreulândia",
+   [
+    "abreulandia"
+   ]
+  ],
+  [
+   "Vila Nobre",
+   [
+    "vila nobre"
+   ]
+  ],
+  [
+   "Portelinha",
+   [
+    "portelinha"
+   ]
+  ]
+ ],
+ "cep": [],
+ "amb": [
+  "Centro",
+  "Lagoinha",
+  "Encantada",
+  "Vila Nova",
+  "Santa Clara",
+  "Santo Antônio",
+  "Amador",
+  "Terral",
+  "Arisco",
+  "Maringá",
+  "Cidade de Deus",
+  "Pedregulho",
+  "Coité",
+  "Mangabeira",
+  "Portelinha"
+ ],
+ "nomes_tse": {
+  "Dr Junior": "Dr. Júnior",
+  "Jose Arimatea Lima Barros Junior": "José Arimatéa Lima Barros Júnior",
+  "Tarcisio da Cultura": "Tarcísio da Cultura",
+  "Pedro Henrique de Lima Araujo": "Pedro Henrique de Lima Araújo",
+  "Tarcisio Christianne Gomes da Silva": "Tarcísio Christianne Gomes da Silva",
+  "Dr Mauro": "Dr. Mauro",
+  "Edson Sa": "Edson Sá",
+  "Leca Sa": "Leca Sá"
+ },
+ "emendas_fav": "EUSEBIO"
+}

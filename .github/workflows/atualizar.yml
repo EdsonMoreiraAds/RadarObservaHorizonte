@@ -15,22 +15,24 @@ concurrency:
 jobs:
   atualizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Baixar do SAPL e montar o index.html
+      - name: Baixar do SAPL e montar o index.html (Horizonte)
         run: python3 scripts/atualizar.py
+      - name: Baixar do SAPL e montar o eusebio/index.html (Eusébio)
+        run: CIDADE=eusebio python3 scripts/atualizar.py
       - name: Salvar se mudou
         run: |
-          if git diff --quiet index.html; then
+          if git diff --quiet index.html eusebio/index.html; then
             echo "Nada mudou."
             exit 0
           fi
           git config user.name "Robô do Radar"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add index.html
+          git add index.html eusebio/index.html
           git commit -m "Dados do SAPL atualizados em $(TZ=America/Fortaleza date '+%d/%m/%Y %H:%M')"
           git push

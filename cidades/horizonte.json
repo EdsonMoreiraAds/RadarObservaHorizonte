@@ -1,0 +1,33 @@
+{
+ "slug": "horizonte",
+ "raw": "/tmp/radar/raw",
+ "sapl": "https://sapl.horizonte.ce.leg.br",
+ "nome": "Horizonte",
+ "ibge": "2305233",
+ "tse_ue": "HORIZONTE",
+ "emendas_mun": "HORIZONTE",
+ "sal": {
+  "11": {
+   "v": "R$ 13.202,55",
+   "lei": "Lei nº 1.578/2023",
+   "url": "https://sapl.horizonte.ce.leg.br/media/sapl/public/normajuridica/2023/1643/lei_no_1.578_2023_cumprimento_estatuido.pdf",
+   "nota": "É o teto fixado em 2023 para 2025–2028, igual a 40% do salário de deputado estadual. Ele é corrigido todo ano pelo mesmo índice dos servidores da Prefeitura, e a Mesa Diretora pode fixar um valor menor se a receita não comportar. Cada falta sem justificativa até a última sessão ordinária do mês é descontada em 1/30 do subsídio, segundo a mesma lei."
+  },
+  "9": {
+   "v": "R$ 10.125,00",
+   "lei": "Projeto de Lei nº 46/2020",
+   "url": "https://sapl.horizonte.ce.leg.br/media/sapl/public/materialegislativa/2020/643/pl_0046-2020.pdf",
+   "nota": "Valor fixado em 2020 para 2021–2024. Na folha publicada pela Câmara em maio de 2024, os vereadores recebiam R$ 10.125,00 e o presidente, R$ 12.495,27. Cada falta sem justificativa até a última sessão ordinária do mês é descontada em 1/30 do subsídio, segundo a mesma lei."
+  }
+ },
+ "exec": [
+  "Nezinho Farias",
+  "Francisco César de Sousa"
+ ],
+ "salp": {
+  "pref": "R$ 25.654,37",
+  "vice": "R$ 16.247,77",
+  "lei": "Lei nº 1.641/2024",
+  "url": "https://sapl.horizonte.ce.leg.br/media/sapl/public/normajuridica/2024/1748/lei_no_1.641_2024_-_subsidios_do_executivo.pdf"
+ }
+}

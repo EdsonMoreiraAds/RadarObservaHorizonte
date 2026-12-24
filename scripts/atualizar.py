@@ -15,8 +15,10 @@ import json, os, re, subprocess, sys, time, urllib.request
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
-RAW = "/tmp/radar/raw"
-B = "https://sapl.horizonte.ce.leg.br/api/"
+# Cidade: CIDADE=eusebio python3 scripts/atualizar.py (padrão: horizonte). Config em cidades/<slug>.json
+CID = json.load(open(os.path.join(RAIZ, "cidades", os.environ.get("CIDADE", "horizonte") + ".json"), encoding="utf-8"))
+RAW = CID["raw"]
+B = CID["sapl"] + "/api/"
 
 
 def g(url):
@@ -73,18 +75,25 @@ def baixar():
 
 
 def montar():
-    d = json.load(open("/tmp/radar/data.json"))
-    fotos = json.load(open(os.path.join(RAIZ, "data", "fotos.json")))
+    d = json.load(open(os.path.join(os.path.dirname(RAW), "data.json")))
+    fp = os.path.join(RAIZ, CID.get("dados", "data"), "fotos.json")
+    fotos = json.load(open(fp)) if os.path.exists(fp) else {}
     for v in d["vereadores"]:
         v["foto"] = fotos.get(str(v["id"]), "")
     js = json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    idx = os.path.join(RAIZ, "index.html")
-    atual = open(idx, encoding="utf-8").read()
+    idx = os.path.join(RAIZ, CID.get("saida", "index.html"))
+    atual = open(idx, encoding="utf-8").read() if os.path.exists(idx) else ""
     m = re.search(r'<script id="emendas-data" type="application/json">(.*?)</script>', atual, re.S)
     emendas = m.group(1) if m else "null"
     t = open(os.path.join(AQUI, "template.html"), encoding="utf-8").read()
-    tp = os.path.join(RAIZ, "data", "tse.json")
+    tp = os.path.join(RAIZ, CID.get("dados", "data"), "tse.json")
     tse = json.dumps(json.load(open(tp)), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") if os.path.exists(tp) else "null"
+    cfg = {k: CID.get(k) for k in ("nome", "sal", "salp", "exec")}
+    t = t.replace("__CFG__", json.dumps(cfg, ensure_ascii=False).replace("</", "<\\/"), 1)
+    if CID["slug"] != "horizonte":
+        t = re.sub(r'<span data-so="horizonte">.*?</span>', "", t, flags=re.S)
+        host = CID["sapl"].split("//")[1]
+        t = t.replace("sapl.horizonte.ce.leg.br", host).replace("Horizonte", CID["nome"])
     t = t.replace("__DATA__", js, 1).replace("__EMBED__", "true", 1).replace("__EMENDAS__", emendas, 1).replace("__TSE__", tse, 1)
     open(idx, "w", encoding="utf-8").write(t)
     print("index.html montado; última sessão", d["ultima_sessao"], "; gerado", d["gerado"])
@@ -93,5 +102,5 @@ def montar():
 if __name__ == "__main__":
     if "--sem-baixar" not in sys.argv:
         baixar()
-    subprocess.run([sys.executable, os.path.join(AQUI, "build.py")], check=True)
+    subprocess.run([sys.executable, os.path.join(AQUI, "build.py")], check=True, env=os.environ)
     montar()

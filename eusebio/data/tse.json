@@ -1,0 +1,767 @@
+{
+ "fonte": "Dados abertos do TSE, eleições municipais de 2024",
+ "gerado_tse": "23/12/2026",
+ "candidatos": [
+  {
+   "sq": "60002196635",
+   "cargo": "Prefeito",
+   "urna": "Dr. Júnior",
+   "nome": "José Arimatéa Lima Barros Júnior",
+   "partido": "PRD",
+   "pid": null,
+   "resultado": "Eleito",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": false,
+   "idade_posse": 41,
+   "ocupacao": "Médica/médico",
+   "instrucao": "Superior completo",
+   "processo": "06001678120246060088",
+   "declarou_bens": true,
+   "votos": 36256,
+   "bens": [
+    [
+     "Casa",
+     723673.51
+    ],
+    [
+     "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+     242000.0
+    ],
+    [
+     "Apartamento",
+     97950.02
+    ]
+   ],
+   "bens_total": 1063623.53,
+   "foto": "data:image/jpeg;base64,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",
+   "pct": 80.96
+  },
+  {
+   "sq": "60001984139",
+   "cargo": "Prefeito",
+   "urna": "Dr. Mauro",
+   "nome": "Mauro Henrique Nascimento Ramalho",
+   "partido": "UNIÃO",
+   "pid": null,
+   "resultado": "Não eleito",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": false,
+   "idade_posse": 64,
+   "ocupacao": "Médica/médico",
+   "instrucao": "Superior completo",
+   "processo": "06000716620246060088",
+   "declarou_bens": true,
+   "votos": 8525,
+   "bens": [
+    [
+     "Aplicação de renda fixa (cdb, rdb e outros)",
+     1025267.66
+    ],
+    [
+     "Apartamento",
+     400000.0
+    ],
+    [
+     "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+     400000.0
+    ],
+    [
+     "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+     389900.0
+    ],
+    [
+     "Quotas ou quinhões de capital",
+     300000.0
+    ],
+    [
+     "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+     240000.0
+    ],
+    [
+     "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+     240000.0
+    ],
+    [
+     "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+     126900.0
+    ],
+    [
+     "Dinheiro em espécie - moeda nacional",
+     100000.0
+    ],
+    [
+     "Quotas ou quinhões de capital",
+     45132.0
+    ],
+    [
+     "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+     30000.0
+    ],
+    [
+     "Outros depósitos à vista e numerário",
+     28722.81
+    ],
+    [
+     "Quotas ou quinhões de capital",
+     10147.7
+    ],
+    [
+     "Quotas ou quinhões de capital",
+     5700.0
+    ]
+   ],
+   "bens_total": 3341770.17,
+   "pct": 19.04
+  },
+  {
+   "sq": "60002196243",
+   "cargo": "Prefeito",
+   "urna": "Edson Sá",
+   "nome": "Edson Sá",
+   "partido": "REPUBLICANOS",
+   "pid": null,
+   "resultado": "#nulo",
+   "registro": "#nulo",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": false,
+   "idade_posse": 83,
+   "ocupacao": "Administradora/administrador",
+   "instrucao": "Superior completo",
+   "processo": "06001642920246060088",
+   "declarou_bens": true,
+   "votos": 0,
+   "bens": [
+    [
+     "Galpão",
+     690000.0
+    ],
+    [
+     "Terreno",
+     480000.0
+    ],
+    [
+     "Terreno",
+     480000.0
+    ],
+    [
+     "Terreno",
+     340000.0
+    ],
+    [
+     "Terreno",
+     300000.0
+    ],
+    [
+     "Prédio comercial",
+     275000.0
+    ],
+    [
+     "Casa",
+     250000.0
+    ],
+    [
+     "Sala ou conjunto",
+     240000.0
+    ],
+    [
+     "Sala ou conjunto",
+     175000.0
+    ],
+    [
+     "Sala ou conjunto",
+     150000.0
+    ],
+    [
+     "Sala ou conjunto",
+     150000.0
+    ],
+    [
+     "Sala ou conjunto",
+     150000.0
+    ],
+    [
+     "Terreno",
+     150000.0
+    ],
+    [
+     "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+     85000.0
+    ],
+    [
+     "Consórcio não contemplado",
+     71440.48
+    ],
+    [
+     "Outras participações societárias",
+     25000.0
+    ],
+    [
+     "Depósito bancário em conta corrente no país",
+     4280.87
+    ],
+    [
+     "Aplicação de renda fixa (cdb, rdb e outros)",
+     3543.84
+    ],
+    [
+     "Aplicação de renda fixa (cdb, rdb e outros)",
+     3237.81
+    ],
+    [
+     "Depósito bancário em conta corrente no país",
+     1.0
+    ]
+   ],
+   "bens_total": 4022504.0,
+   "pct": 0.0
+  },
+  {
+   "sq": "60001984271",
+   "cargo": "Vereador",
+   "urna": "Fares Filho",
+   "nome": "Fares Andrade Said Filho",
+   "partido": "PRD",
+   "pid": 2,
+   "resultado": "Eleito por qp",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": true,
+   "idade_posse": 58,
+   "ocupacao": "Vereadora/vereador",
+   "instrucao": "Superior completo",
+   "processo": "06000777320246060088",
+   "declarou_bens": true,
+   "votos": 2493,
+   "bens": [
+    [
+     "Outros bens imóveis",
+     984533.29
+    ],
+    [
+     "Outros bens imóveis",
+     395000.0
+    ],
+    [
+     "Casa",
+     60000.0
+    ],
+    [
+     "Terreno",
+     31000.0
+    ]
+   ],
+   "bens_total": 1470533.29
+  },
+  {
+   "sq": "60001992947",
+   "cargo": "Vereador",
+   "urna": "Wanda Morais",
+   "nome": "Vanderlania Morais Pereira",
+   "partido": "DC",
+   "pid": 11,
+   "resultado": "Eleito por qp",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": true,
+   "idade_posse": 48,
+   "ocupacao": "Vereadora/vereador",
+   "instrucao": "Ensino médio completo",
+   "processo": "06001131820246060088",
+   "declarou_bens": true,
+   "votos": 2348,
+   "bens": [
+    [
+     "Casa",
+     140000.0
+    ],
+    [
+     "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+     113000.0
+    ],
+    [
+     "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+     45000.0
+    ]
+   ],
+   "bens_total": 298000.0
+  },
+  {
+   "sq": "60001992949",
+   "cargo": "Vereador",
+   "urna": "Neila do Maninho",
+   "nome": "Neila Martins de Castro Sá",
+   "partido": "DC",
+   "pid": 12,
+   "resultado": "Eleito por qp",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": false,
+   "idade_posse": 49,
+   "ocupacao": "Administradora/administrador",
+   "instrucao": "Superior completo",
+   "processo": "06001140320246060088",
+   "declarou_bens": false,
+   "votos": 2287,
+   "bens": [],
+   "bens_total": 0
+  },
+  {
+   "sq": "60001984283",
+   "cargo": "Vereador",
+   "urna": "Tarcísio da Cultura",
+   "nome": "Tarcísio Christianne Gomes da Silva",
+   "partido": "PRD",
+   "pid": 4,
+   "resultado": "Eleito por qp",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": true,
+   "idade_posse": 52,
+   "ocupacao": "Vereadora/vereador",
+   "instrucao": "Superior completo",
+   "processo": "06000880520246060088",
+   "declarou_bens": true,
+   "votos": 2159,
+   "bens": [
+    [
+     "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+     40500.0
+    ]
+   ],
+   "bens_total": 40500.0
+  },
+  {
+   "sq": "60001984273",
+   "cargo": "Vereador",
+   "urna": "Pedrinho",
+   "nome": "Pedro Henrique de Lima Araújo",
+   "partido": "PRD",
+   "pid": 48,
+   "resultado": "Eleito por qp",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": false,
+   "idade_posse": 39,
+   "ocupacao": "Empresária/empresário",
+   "instrucao": "Superior completo",
+   "processo": "06000855020246060088",
+   "declarou_bens": true,
+   "votos": 2101,
+   "bens": [
+    [
+     "Depósito bancário em conta corrente no país",
+     150000.0
+    ]
+   ],
+   "bens_total": 150000.0
+  },
+  {
+   "sq": "60001984276",
+   "cargo": "Vereador",
+   "urna": "Cira",
+   "nome": "Aldacira Targino da Silva",
+   "partido": "PRD",
+   "pid": 6,
+   "resultado": "Eleito por qp",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": true,
+   "idade_posse": 52,
+   "ocupacao": "Vereadora/vereador",
+   "instrucao": "Superior completo",
+   "processo": "06000733620246060088",
+   "declarou_bens": true,
+   "votos": 1989,
+   "bens": [
+    [
+     "Casa",
+     200000.0
+    ],
+    [
+     "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+     65000.0
+    ]
+   ],
+   "bens_total": 265000.0
+  },
+  {
+   "sq": "60001992943",
+   "cargo": "Vereador",
+   "urna": "Ednardo Masseno",
+   "nome": "Ednardo Santos Masseno",
+   "partido": "DC",
+   "pid": 9,
+   "resultado": "Eleito por qp",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": true,
+   "idade_posse": 54,
+   "ocupacao": "Vereadora/vereador",
+   "instrucao": "Superior incompleto",
+   "processo": "06001071120246060088",
+   "declarou_bens": true,
+   "votos": 1920,
+   "bens": [],
+   "bens_total": 0
+  },
+  {
+   "sq": "60001992950",
+   "cargo": "Vereador",
+   "urna": "Roberto Rocha",
+   "nome": "Francisco Roberto Rocha Silva",
+   "partido": "DC",
+   "pid": 14,
+   "resultado": "Eleito por qp",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": true,
+   "idade_posse": 70,
+   "ocupacao": "Vereadora/vereador",
+   "instrucao": "Ensino médio completo",
+   "processo": "06001089320246060088",
+   "declarou_bens": false,
+   "votos": 1815,
+   "bens": [],
+   "bens_total": 0
+  },
+  {
+   "sq": "60001984277",
+   "cargo": "Vereador",
+   "urna": "Camilla Moura",
+   "nome": "Camilla Vasconcelos Moura Braga Leitão",
+   "partido": "PRD",
+   "pid": 49,
+   "resultado": "Eleito por qp",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": false,
+   "idade_posse": 33,
+   "ocupacao": "Biomédica/biomédico",
+   "instrucao": "Superior completo",
+   "processo": "06000750620246060088",
+   "declarou_bens": true,
+   "votos": 1798,
+   "bens": [],
+   "bens_total": 0
+  },
+  {
+   "sq": "60001984275",
+   "cargo": "Vereador",
+   "urna": "Nildinho",
+   "nome": "Ivanildo Ferreira da Silva",
+   "partido": "PRD",
+   "pid": 38,
+   "resultado": "Eleito por qp",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": true,
+   "idade_posse": 51,
+   "ocupacao": "Vereadora/vereador",
+   "instrucao": "Ensino médio completo",
+   "processo": "06000794320246060088",
+   "declarou_bens": true,
+   "votos": 1784,
+   "bens": [],
+   "bens_total": 0
+  },
+  {
+   "sq": "60001984279",
+   "cargo": "Vereador",
+   "urna": "Henrique do Timbú",
+   "nome": "José Henrique Costa da Silva",
+   "partido": "PRD",
+   "pid": 42,
+   "resultado": "Eleito por média",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": true,
+   "idade_posse": 49,
+   "ocupacao": "Vereadora/vereador",
+   "instrucao": "Ensino médio completo",
+   "processo": "06000811320246060088",
+   "declarou_bens": true,
+   "votos": 1775,
+   "bens": [],
+   "bens_total": 0
+  },
+  {
+   "sq": "60001984284",
+   "cargo": "Vereador",
+   "urna": "Silvia Aragão",
+   "nome": "Silvia Freitas Aragão",
+   "partido": "PRD",
+   "pid": 45,
+   "resultado": "Suplente",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": true,
+   "idade_posse": 57,
+   "ocupacao": "Vereadora/vereador",
+   "instrucao": "Ensino médio completo",
+   "processo": "06000846520246060088",
+   "declarou_bens": true,
+   "votos": 1759,
+   "bens": [
+    [
+     "Terreno",
+     100000.0
+    ],
+    [
+     "Terreno",
+     40000.0
+    ]
+   ],
+   "bens_total": 140000.0
+  },
+  {
+   "sq": "60001992946",
+   "cargo": "Vereador",
+   "urna": "Dadá",
+   "nome": "Francisco Adailton Barbosa da Silva",
+   "partido": "DC",
+   "pid": 41,
+   "resultado": "Eleito por qp",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": false,
+   "idade_posse": 51,
+   "ocupacao": "Mecânica/mecânico de manutenção",
+   "instrucao": "Ensino médio completo",
+   "processo": "06001010420246060088",
+   "declarou_bens": false,
+   "votos": 1725,
+   "bens": [],
+   "bens_total": 0
+  },
+  {
+   "sq": "60001992948",
+   "cargo": "Vereador",
+   "urna": "Dyexon Abreu",
+   "nome": "Dyexon de Oliveira Abreu",
+   "partido": "DC",
+   "pid": 43,
+   "resultado": "Eleito por qp",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": true,
+   "idade_posse": 33,
+   "ocupacao": "Vereadora/vereador",
+   "instrucao": "Superior incompleto",
+   "processo": "06001001920246060088",
+   "declarou_bens": false,
+   "votos": 1628,
+   "bens": [],
+   "bens_total": 0
+  },
+  {
+   "sq": "60001992942",
+   "cargo": "Vereador",
+   "urna": "Nonato Xilito",
+   "nome": "Raimundo Nonato Damasceno Neto",
+   "partido": "DC",
+   "pid": 8,
+   "resultado": "Eleito por média",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": false,
+   "idade_posse": 73,
+   "ocupacao": "Professor de ensino de primeiro e segundo graus",
+   "instrucao": "Ensino fundamental completo",
+   "processo": "06001114820246060088",
+   "declarou_bens": true,
+   "votos": 1549,
+   "bens": [],
+   "bens_total": 0
+  },
+  {
+   "sq": "60002187720",
+   "cargo": "Vereador",
+   "urna": "Gabriel Franca",
+   "nome": "Gabriel Franca Santos Chagas",
+   "partido": "UNIÃO",
+   "pid": 50,
+   "resultado": "Eleito por qp",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": false,
+   "idade_posse": 22,
+   "ocupacao": "Outros",
+   "instrucao": "Superior incompleto",
+   "processo": "06001435320246060088",
+   "declarou_bens": true,
+   "votos": 891,
+   "bens": [
+    [
+     "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+     30000.0
+    ],
+    [
+     "Terreno",
+     10000.0
+    ]
+   ],
+   "bens_total": 40000.0
+  },
+  {
+   "sq": "60001984138",
+   "cargo": "Vice-prefeito",
+   "urna": "Franca",
+   "nome": "Francisco Franca Santos Chagas",
+   "partido": "AGIR",
+   "pid": null,
+   "resultado": "#nulo",
+   "registro": "#nulo",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": false,
+   "idade_posse": 68,
+   "ocupacao": "Administradora/administrador",
+   "instrucao": "Superior completo",
+   "processo": "06000708120246060088",
+   "declarou_bens": true,
+   "votos": 0,
+   "bens": [
+    [
+     "Casa",
+     200000.0
+    ],
+    [
+     "Prédio comercial",
+     200000.0
+    ],
+    [
+     "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+     70000.0
+    ],
+    [
+     "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+     45000.0
+    ],
+    [
+     "Terreno",
+     30000.0
+    ]
+   ],
+   "bens_total": 545000.0
+  },
+  {
+   "sq": "60002196634",
+   "cargo": "Vice-prefeito",
+   "urna": "Tamara",
+   "nome": "Tamara Paiva Holanda de Lima",
+   "partido": "DC",
+   "pid": null,
+   "resultado": "Eleito",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": false,
+   "idade_posse": 32,
+   "ocupacao": "Advogada/advogado",
+   "instrucao": "Superior completo",
+   "processo": "06001686620246060088",
+   "declarou_bens": true,
+   "votos": 0,
+   "bens": [
+    [
+     "Casa",
+     75000.0
+    ]
+   ],
+   "bens_total": 75000.0,
+   "foto": "data:image/jpeg;base64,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"
+  },
+  {
+   "sq": "60002196244",
+   "cargo": "Vice-prefeito",
+   "urna": "Paula Feitosa",
+   "nome": "Paula Castro de Almeida Pinto Feitosa",
+   "partido": "REPUBLICANOS",
+   "pid": null,
+   "resultado": "#nulo",
+   "registro": "#nulo",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": false,
+   "idade_posse": 27,
+   "ocupacao": "Arquiteta/arquiteto",
+   "instrucao": "Superior completo",
+   "processo": "06001651420246060088",
+   "declarou_bens": false,
+   "votos": 0,
+   "bens": [],
+   "bens_total": 0
+  },
+  {
+   "sq": "60002380710",
+   "cargo": "Vice-prefeito",
+   "urna": "Leca Sá",
+   "nome": "Alexandra Targino Sa",
+   "partido": "PSB",
+   "pid": null,
+   "resultado": "Não eleito",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": false,
+   "idade_posse": 52,
+   "ocupacao": "Pedagoga/pedagogo",
+   "instrucao": "Superior completo",
+   "processo": "06001877220246060088",
+   "declarou_bens": true,
+   "votos": 0,
+   "bens": [
+    [
+     "Terreno",
+     250000.0
+    ],
+    [
+     "Terreno",
+     200000.0
+    ],
+    [
+     "Terreno",
+     180000.0
+    ],
+    [
+     "Terreno",
+     160000.0
+    ],
+    [
+     "Apartamento",
+     29450.0
+    ],
+    [
+     "Apartamento",
+     25000.0
+    ],
+    [
+     "Depósito bancário em conta corrente no país",
+     1.0
+    ]
+   ],
+   "bens_total": 844451.0
+  }
+ ]
+}

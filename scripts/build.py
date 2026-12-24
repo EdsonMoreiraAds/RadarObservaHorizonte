@@ -1,5 +1,9 @@
-import json,collections,re,unicodedata
-R="/tmp/radar/raw/"
+import json,collections,re,unicodedata,os
+CID=json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),"cidades",os.environ.get("CIDADE","horizonte")+".json"),encoding="utf-8"))
+R=CID["raw"]+"/"
+OUT=os.path.join(os.path.dirname(CID["raw"]),"data.json")
+TP=CID.get("tipos",{"lei":[1,5,9],"pdl":[6],"hom":[7,11],"ped":[3,8]})
+TS=CID.get("tipos_sessao",[1,2])
 L=lambda n:json.load(open(R+n+".json"))
 parl={p["id"]:p for p in L("parlamentar")}
 autor={a["id"]:a for a in L("autor")}
@@ -9,7 +13,7 @@ ses=L("sessoes_all"); pres=L("pres_all"); just=L("just_all")
 mats=L("materias_all"); votos=L("votos_all"); regs={r["id"]:r for r in L("registros_all")}
 tipos={t["id"]:t["descricao"] for t in L("tipos")}
 tres={t["id"]:t["nome"] for t in L("tiporesultado")}
-LEGS=[11,9,8]
+LEGS=CID.get("legs",[11,9,8])
 def leg_of(d):
     for l in LEGS:
         if legs[l]["data_inicio"]<=d<=legs[l]["data_fim"]: return l
@@ -21,7 +25,7 @@ def partido(pid, ate="9999"):
     f=max(fs,key=lambda f:f["data"]); p=partidos.get(f["partido"],{})
     return p.get("sigla") or p.get("nome","")
 # autor->parlamentar
-a2p={a["id"]:a["object_id"] for a in autor.values() if a.get("content_type")==27 or (a.get("autor_related") and a["object_id"] in parl and a["nome"]==parl[a["object_id"]]["nome_parlamentar"])}
+a2p={a["id"]:a["object_id"] for a in autor.values() if a.get("content_type")==CID.get("ct_parlamentar",27) or (a.get("autor_related") and a["object_id"] in parl and a["nome"]==parl[a["object_id"]]["nome_parlamentar"])}
 # sessions with presence
 sesd={s["id"]:s for s in ses}
 pres_by=collections.defaultdict(set)
@@ -50,6 +54,8 @@ B=[("Buenos Aires",["buenos aires","buenos ayres"]),("Diadema",["diadema"]),("Ca
 ("Vila Nascimento",["vila nascimento"]),("Vila Nova",["vila nova"]),("Jenipapeiro",["jenipapeiro"]),("Olho D'Água",["olho d'agua","olho dagua","olho d agua"])]
 CEP={"Alto da Estrela","Buenos Aires","Cachoeira","Cajueiro da Malhada","Catolé","Catu","Centro","Diadema","Distrito Industrial","Gameleira","Jenipapeiro","Lagoinha","Mal Cozinhado","Mangueiral","Olho D'Água","Planalto Horizonte","São José","Tanques","Vertente","Zumbi"}
 AMB={"Queimadas","Coqueiros","Tanques","Malhada","Vila Nova","São José","Mundo Novo","Área Verde","Alto Alegre","Croatá","Bicudo","Vertente","Centro","Catu","Dourado","Cachoeira","Lagoinha","Planalto da Galileia"}
+if "bairros" in CID:
+    B=[(b[0],b[1]) for b in CID["bairros"]]; CEP=set(CID.get("cep",[])); AMB=set(CID.get("amb",[]))
 def bairros_de(t):
     n=" "+norm(t)+" "; out=[]
     for name,al in B:
@@ -63,14 +69,14 @@ def bairros_de(t):
     return out
 def classe(m):
     t=m["tipo"]; e=norm(m["ementa"])
-    if t in (1,5,9):
+    if t in TP["lei"]:
         if re.search(r"denomina|utilidade publica",e): return "homenagem"
         return "lei"
-    if t==6:
+    if t in TP["pdl"]:
         if re.search(r"cidadao|titulo|comenda|medalha|honra|denomina|merito",e): return "homenagem"
         return "outro"
-    if t in (7,11): return "homenagem"
-    if t in (3,8):
+    if t in TP["hom"]: return "homenagem"
+    if t in TP["ped"]:
         if re.search(r"aplauso|congratula|parabeniza|pesar|homenage",e): return "homenagem"
         return "pedido"
     return "outro"
@@ -82,8 +88,8 @@ for m in mats:
     ps=sorted({a2p[a] for a in m["autores"] if a in a2p})
     ex=[autor[a]["nome"] for a in m["autores"] if a in autor and a not in a2p]
     e=(m["ementa"] or "").strip()
-    ruas=sorted({norm(r[0])+" "+norm(r[1]).strip() for r in RUA.findall(e)}) if m["tipo"] in (3,8) else []
-    M.append({"id":m["id"],"t":tipos.get(m["tipo"],""),"n":m["numero"],"a":m["ano"],"d":d,"l":lg,"c":classe(m),"p":ps,"x":ex,"e":e[:400],"b":bairros_de(e) if m["tipo"] in (3,8) else [],"r":ruas})
+    ruas=sorted({norm(r[0])+" "+norm(r[1]).strip() for r in RUA.findall(e)}) if m["tipo"] in TP["ped"] else []
+    M.append({"id":m["id"],"t":tipos.get(m["tipo"],""),"n":m["numero"],"a":m["ano"],"d":d,"l":lg,"c":classe(m),"p":ps,"x":ex,"e":e[:400],"b":bairros_de(e) if m["tipo"] in TP["ped"] else [],"r":ruas})
 # votes
 V=collections.defaultdict(lambda:collections.Counter()); VY=collections.defaultdict(lambda:collections.Counter()); NAO=[]
 mat_by={m["id"]:m for m in mats}
@@ -98,7 +104,7 @@ for v in votos:
 # per vereador per leg
 VER=[]; SESS={}; SESSY={}
 for lg in LEGS:
-    ss=[s for s in ses if s["legislatura"]==lg and s["tipo"] in (1,2) and pres_by.get(s["id"])]
+    ss=[s for s in ses if s["legislatura"]==lg and s["tipo"] in TS and pres_by.get(s["id"])]
     SESS[lg]=len(ss)
     SESSY[lg]=dict(collections.Counter(x["data_inicio"][:4] for x in ss))
     pids={m["parlamentar"] for m in mand_by[lg]}
@@ -134,7 +140,7 @@ for lg in LEGS:
           "sessoes":len(el),"licenca":lic,"presencas":pr,"faltas":len(el)-pr,"justificadas":jf,
           "leis":c["lei"],"pedidos":c["pedido"],"homenagens":c["homenagem"],"outros":c["outro"],
           "bairro_pedidos":sum(1 for x in mm if x["b"]),
-          "sim":vc["Sim"],"nao":vc["Não"],"abst":vc["Abstenção"],"naovotou":vc["Não Votou"],"ativo":p["ativo"] and lg==11,"anos":anos})
+          "sim":vc["Sim"],"nao":vc["Não"],"abst":vc["Abstenção"],"naovotou":vc["Não Votou"],"ativo":p["ativo"] and lg==LEGS[0],"anos":anos})
 # ---- sessoes detalhadas
 tses={t["id"]:t["nome"] for t in L("tiposessao")}
 vot_by=collections.defaultdict(dict)
@@ -167,9 +173,9 @@ LG={l:{"nome":legs[l]["__str__"].replace("(Atual)","").strip(),"ini":legs[l]["da
 last=max(s["data_inicio"] for s in ses)
 import datetime
 out={"gerado":datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).strftime("%Y-%m-%dT%H:%M"),"ultima_sessao":last,"legs":LG,"vereadores":VER,"materias":M,"nao":NAO,"cep":sorted(CEP),"sessoes":SES,"bairros":[b for b,_ in B]}
-json.dump(out,open("/tmp/radar/data.json","w"),ensure_ascii=False,separators=(",",":"))
-import os; print(os.path.getsize("/tmp/radar/data.json"))
-for v in sorted([v for v in VER if v["l"]==11],key=lambda v:-v["faltas"]): print(v["nome"],v["partido"],v["sessoes"],v["faltas"],v["leis"],v["pedidos"],v["homenagens"],v["bairro_pedidos"],v["sim"],v["nao"],v["naovotou"],v["ativo"])
+json.dump(out,open(OUT,"w"),ensure_ascii=False,separators=(",",":"))
+import os; print(os.path.getsize(OUT))
+for v in sorted([v for v in VER if v["l"]==LEGS[0]],key=lambda v:-v["faltas"]): print(v["nome"],v["partido"],v["sessoes"],v["faltas"],v["leis"],v["pedidos"],v["homenagens"],v["bairro_pedidos"],v["sim"],v["nao"],v["naovotou"],v["ativo"])
 print(LG); print("autores ext", collections.Counter(n for x in M for n in x["x"]).most_common(5))
 print("sem autor parl", sum(1 for x in M if not x["p"]))
 print("classes", collections.Counter((x["l"],x["c"]) for x in M))

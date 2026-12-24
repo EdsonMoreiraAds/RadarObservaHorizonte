@@ -11,10 +11,12 @@ import csv, io, json, os, re, sys, urllib.request, zipfile, collections
 
 URL = "https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares/UNICO"
 WORK = "/tmp/radar/emendas"
-UF, MUN = "CE", "HORIZONTE"
+_CID = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "cidades", os.environ.get("CIDADE", "horizonte") + ".json"), encoding="utf-8"))
+UF, MUN = "CE", _CID.get("emendas_mun", "HORIZONTE")
 # Quem recebe em nome da cidade. Empresas de Horizonte que só venderam para
 # emendas de outros lugares ficam de fora.
-PUBLICOS = ("MUNICIPIO DE HORIZONTE", "FUNDO MUNICIPAL DE SAUDE DE HORIZONTE")
+_FAV = _CID.get("emendas_fav", MUN)  # nome sem acento, como vem no favorecido
+PUBLICOS = ("MUNICIPIO DE " + _FAV, "FUNDO MUNICIPAL DE SAUDE DE " + _FAV)
 # Senadores do Ceará desde 2015. Eunício Oliveira aparece como deputado federal
 # (mandato desde 2023), que é quando mandou verba para Horizonte.
 SENADORES = {"TASSO JEREISSATI", "EDUARDO GIRAO", "CID GOMES", "CAMILO SANTANA",
@@ -74,7 +76,7 @@ def main():
         if r["UF"] == UF and r["Município"].strip() == MUN:
             objetos[r["Emenda Parlamentar"]].add(r["Objeto"].strip())
     for r in ler(zf, "EmendasParlamentares_Convenios.csv"):
-        if r["Localidade do gasto"].strip() == "HORIZONTE - CE":
+        if r["Localidade do gasto"].strip() == MUN + " - CE":
             objetos[r["Código da Emenda"]].add(r["Objeto Convênio"].strip())
 
     em = {}
@@ -115,7 +117,7 @@ def main():
     print(len(lista), "emendas, total R$", round(sum(x["v"] for x in lista), 2), "até", ultimo)
 
     if "--embed" in sys.argv:
-        p = os.path.join(os.path.dirname(__file__), "..", "index.html")
+        p = os.path.join(os.path.dirname(__file__), "..", _CID.get("saida", "index.html"))
         html = open(p, encoding="utf-8").read()
         js = js.replace("</", "<\\/")
         new, n = re.subn(r'(<script id="emendas-data" type="application/json">).*?(</script>)',
