@@ -81,6 +81,18 @@ button{font:inherit;cursor:pointer}
 .tse h3{margin:0 0 6px;font-size:1rem}.tse p{margin:4px 0;font-size:14px}
 .ok-t{color:#0e6e99;font-weight:700}:root[data-mode=dark] .ok-t{color:var(--blue)}
 .tcard .st{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:14px}.tcard .st span{display:flex;flex-direction:column}.tcard .st small{color:var(--mut);font-size:12px}.tcard .st b{font-size:15px;white-space:nowrap}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:6px 0 4px}
+.bgrid>.bmore{grid-column:1/-1;justify-self:start}
+.bcard{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:12px;padding:14px 16px;background:var(--card);display:flex;flex-direction:column;gap:8px;color:var(--ink)}
+.bcard.all{border-top-color:var(--navy)}
+.bcard:hover,.bcard:focus-visible{border-color:var(--blue);outline:none}
+.bcard[aria-pressed=true]{background:var(--soft);box-shadow:0 0 0 2px var(--blue)}
+.bcard .bt{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.bcard .bt b{font-size:1.1rem;line-height:1.3}
+.bcard .bn{display:flex;flex-direction:column;align-items:center;background:var(--blued);color:#fff;border-radius:10px;padding:4px 10px;font-size:1.25rem;font-weight:800;line-height:1.1;flex:none}.bcard .bn small{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.bcard.all .bn{background:var(--navy)}
+.bcard .bbar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.bcard .bbar i{display:block;height:100%;background:var(--blue)}
+.bcard .bf{font-size:13px;color:var(--mut)}.bcard .bf b{color:var(--ink)}
+.bcard .bv{font-size:13px;font-weight:700;color:var(--blued);border-top:1px solid var(--line);padding-top:8px}
 .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:12px}
 .rgrid>.rest:not([hidden]){display:contents}.rgrid>button.fold{grid-column:1/-1;justify-self:start}
 .rcard{border:1px solid var(--line);border-top:5px solid var(--acc);border-radius:12px;background:var(--card);padding:0}
@@ -283,7 +295,7 @@ summary{font-weight:700;cursor:pointer}
  <h2>O que pediram pelo seu bairro?</h2>
  <p class="lead">Digite ou escolha um bairro, localidade ou rua: a página desce até os pedidos. O mapa mostra onde fica. Sem filtro, aparecem os pedidos da cidade inteira.</p>
  <div class="tools btools"><input type="search" id="bq" placeholder="Rua, bairro ou assunto (ex.: pavimentação)" aria-label="Buscar pedidos"></div>
- <div class="chips" id="bchips"></div>
+ <div class="bgrid" id="bchips"></div>
  <div class="bairro">
   <div><p class="mut small" id="bcount"></p><div class="list" id="blist"></div><button class="more" id="bmore" hidden>Mostrar mais</button></div>
   <div class="map"><div id="mapcard" class="mapcard" hidden><b id="mapname">Horizonte, CE</b><p>Veja a localização no Google Maps.</p><a id="mapbtn" target="_blank" rel="noopener">Abrir no Google Maps</a></div><iframe id="map" title="Mapa do bairro" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a id="mapa" target="_blank" rel="noopener">Abrir no Google Maps</a></div>
@@ -480,12 +492,21 @@ function inicio(){
 
 /* bairro */
 let bsel="",bshow=30;
+let bOpen=false;
 function bairroChips(){
- const mm=legM(),cnt={};
- mm.forEach(m=>m.b.forEach(b=>cnt[b]=(cnt[b]||0)+1));
+ const mm=legM(),cnt={},last={},who={};
+ mm.forEach(m=>m.b.forEach(b=>{cnt[b]=(cnt[b]||0)+1;if(!last[b]||m.d>last[b])last[b]=m.d;(who[b]=who[b]||{});m.p.forEach(p=>who[b][p]=(who[b][p]||0)+1)}));
  const tq=norm($("bq").value.trim());
  const list=D.bairros.slice().filter(b=>!tq||norm(b).includes(tq)||b===bsel).sort((a,b)=>(cnt[b]||0)-(cnt[a]||0)||a.localeCompare(b));
- $("bchips").innerHTML=`<button class="chip" data-b="" aria-pressed="${bsel===""}">Cidade inteira</button>`+list.map(b=>`<button class="chip" data-b="${esc(b)}" aria-pressed="${b===bsel}">${esc(b)}<i>${cnt[b]||0}</i></button>`).join("");
+ const nm=id=>{const v=D.vereadores.find(v=>v.id===+id);return v?v.nome:""};
+ const tot=mm.filter(m=>m.b.length).length;
+ const card=b=>{const n=cnt[b]||0,w=Object.entries(who[b]||{}).sort((a,c)=>c[1]-a[1])[0];
+  return `<button class="bcard" data-b="${esc(b)}" aria-pressed="${b===bsel}"><span class="bt"><b>${esc(b)}</b><span class="bn">${fmt(n)}<small>${n===1?"pedido":"pedidos"}</small></span></span><span class="bbar"><i style="width:${tot?Math.max(2,Math.round(100*n/Math.max(1,cnt[list[0]]||1))):0}%"></i></span><span class="bf">${n?`Último em ${fdate(last[b])}`:"Nenhum pedido "+per()}</span>${w?`<span class="bf">Quem mais pediu: <b>${esc(nm(w[0]))}</b> (${w[1]})</span>`:""}<span class="bv">Ver os pedidos</span></button>`};
+ const lim=bOpen||tq?list.length:3;
+ let vis=list.slice(0,lim);if(bsel&&!vis.includes(bsel)&&list.includes(bsel))vis=[bsel,...vis.slice(0,lim-1)];
+ const rest=list.length-vis.length;
+ $("bchips").innerHTML=`<button class="bcard all" data-b="" aria-pressed="${bsel===""}"><span class="bt"><b>Cidade inteira</b><span class="bn">${fmt(mm.filter(m=>m.c==="pedido"||m.b.length).length)}<small>pedidos</small></span></span><span class="bf">Todos os pedidos ${per()}, de todos os bairros e localidades.</span><span class="bv">Ver todos</span></button>`+vis.map(card).join("")+
+  (tq?"":rest>0?`<button type="button" class="more bmore" data-more="1">Ver os outros ${rest} bairros e localidades</button>`:list.length>3?`<button type="button" class="more bmore" data-more="0">Recolher</button>`:"");
 }
 function bairroList(){
  let q=norm($("bq").value.trim());
@@ -509,7 +530,7 @@ function setMap(){
 }
 const toResults=()=>{const el=$("bcount"),t=document.querySelector(".btools"),off=(parseFloat(getComputedStyle(t).top)||0)+t.offsetHeight+8;const y=el.getBoundingClientRect().top;if(y>innerHeight*0.45||y<off)window.scrollTo({top:scrollY+y-off,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})};
 let btimer=0;
-$("bchips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;bsel=b.dataset.b;if(bsel&&norm($("bq").value.trim())!==norm(bsel))$("bq").value="";bshow=30;bairroChips();bairroList();setMap();toResults()});
+$("bchips").addEventListener("click",e=>{const mo=e.target.closest(".bmore");if(mo){bOpen=mo.dataset.more==="1";bairroChips();if(!bOpen)$("bchips").scrollIntoView({block:"nearest"});return}const b=e.target.closest("button.bcard");if(!b)return;bsel=b.dataset.b;if(bsel&&norm($("bq").value.trim())!==norm(bsel))$("bq").value="";bshow=30;bairroChips();bairroList();setMap();toResults()});
 $("bq").addEventListener("input",()=>{
  const q=norm($("bq").value.trim());
  const hit=q.length>=3&&(D.bairros.find(b=>norm(b)===q)||(D.bairros.filter(b=>norm(b).startsWith(q)).length===1?D.bairros.find(b=>norm(b).startsWith(q)):""));
