@@ -22,6 +22,26 @@ ARQ = {"cand": "consulta_cand/consulta_cand_2024.zip",
        "comp": "consulta_cand_complementar/consulta_cand_complementar_2024.zip",
        "bens": "bem_candidato/bem_candidato_2024.zip",
        "voto": "votacao_candidato_munzona/votacao_candidato_munzona_2024.zip"}
+FOTOS = "https://cdn.tse.jus.br/estatistica/sead/eleicoes/eleicoes2024/fotos/foto_cand2024_CE_div.zip"
+
+
+def foto(sq):
+    """Foto oficial do registro (recorte quadrado do rosto, 160x160, data URI). O zip tem ~380 MB."""
+    import base64
+    from PIL import Image
+    z = os.path.join(WORK, "foto_cand2024_CE_div.zip")
+    if not os.path.exists(z):
+        urllib.request.urlretrieve(FOTOS, z)
+    with zipfile.ZipFile(z) as zf:
+        try:
+            im = Image.open(io.BytesIO(zf.read(f"FCE{sq}_div.jpg"))).convert("RGB")
+        except KeyError:
+            return ""
+    w, h = im.size
+    im = im.crop((0, int(h * 0.04), w, int(h * 0.04) + w)).resize((160, 160), Image.LANCZOS)
+    b = io.BytesIO()
+    im.save(b, "JPEG", quality=85)
+    return "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
 
 
 def tit(s):
@@ -76,6 +96,9 @@ def main():
             "votos": votos[sq], "bens": sorted(bens[sq], key=lambda b: -b[1]),
             "bens_total": round(sum(b[1] for b in bens[sq]), 2),
         })
+    for o in out:
+        if o["cargo"] in ("Prefeito", "Vice-prefeito") and o["resultado"].startswith("Eleito"):
+            o["foto"] = foto(o["sq"])
     vp = sum(o["votos"] for o in out if o["cargo"] == "Prefeito")
     for o in out:
         if o["cargo"] == "Prefeito" and vp:
