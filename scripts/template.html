@@ -80,6 +80,7 @@ button{font:inherit;cursor:pointer}
 .tse{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:14px 0;background:var(--soft)}
 .tse h3{margin:0 0 6px;font-size:1rem}.tse p{margin:4px 0;font-size:14px}
 .ok-t{color:#0e6e99;font-weight:700}:root[data-mode=dark] .ok-t{color:var(--blue)}
+.tcard .st{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:14px}.tcard .st span{display:flex;flex-direction:column}.tcard .st small{color:var(--mut);font-size:12px}.tcard .st b{font-size:15px;white-space:nowrap}
 .ttab td,.ttab th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.ttab td.n,.ttab th.n{text-align:right}
 .lim{border-left:4px solid var(--acc);background:var(--soft);padding:12px 16px;border-radius:0 8px 8px 0;max-width:80ch;margin:14px 0}
 .lim p{margin:0 0 8px}.lim p:last-child{margin:0}
@@ -328,7 +329,7 @@ summary{font-weight:700;cursor:pointer}
  <h2>Situação na Justiça Eleitoral</h2>
  <p class="lead">O que o TSE registra sobre cada vereador do mandato atual na eleição de 2024: o registro da candidatura, cassação, votos e bens declarados.</p>
  <div class="lim"><p><b>O que estes dados não mostram.</b> O TSE publica a situação da candidatura e as decisões da Justiça Eleitoral sobre ela. Ele não lista processos criminais, cíveis ou de improbidade em outros tribunais.</p><p>Para saber se alguém responde a um desses processos, é preciso consultar cada tribunal pelo nome, e nomes iguais costumam gerar erro. Por isso o Radar não publica essa lista. Para conferir, use a consulta pública do <a href="https://www.tjce.jus.br" target="_blank" rel="noopener">TJCE</a> e da <a href="https://www.trf5.jus.br" target="_blank" rel="noopener">Justiça Federal</a>.</p></div>
- <div class="scroll"><table class="ttab" id="ttab"></table></div>
+ <div class="grid" id="ttab"></div>
  <p class="small mut" id="tsenota"></p>
 </section>
 
@@ -589,13 +590,20 @@ function tseBox(c){
  <p>Cassação: ${c.cassacao?`<b class="warn">${esc(c.cassacao)}</b>`:"nenhuma registrada"} · Bens declarados: ${esc(bensTxt(c))}</p>
  <p class="small mut">Processo de registro nº ${esc(cnj(c.processo))}. Fonte: dados abertos do TSE. Não inclui processos em outros tribunais.</p></div>`;
 }
+$("ttab").addEventListener("click",e=>{const c=e.target.closest(".tcard");if(c&&c.dataset.id)detalhe(+c.dataset.id)});
 function tse(){
  if(!TSE){$("ttab").innerHTML="";return}
  const atual=leg===LEGS[0];
  const vv=legV(),lst=TSE.candidatos.filter(c=>c.cargo==="Vereador"&&(!atual||vv.some(v=>v.id===c.pid))).sort((a,b)=>a.urna.localeCompare(b.urna));
- if(!atual){$("ttab").innerHTML=`<tr><td>Estes dados são da eleição de 2024 e valem para o mandato 2025–2028. Escolha esse mandato no menu.</td></tr>`;$("tsenota").textContent="";return}
- $("ttab").innerHTML=`<thead><tr><th>Vereador</th><th>Eleição 2024</th><th>Registro</th><th>Cassação</th><th class="n">Votos</th><th class="n">Bens declarados</th></tr></thead><tbody>`+
-  lst.map(c=>{const v=V.find(x=>x.id===c.pid&&x.l===leg);return `<tr><td><b>${esc(v?v.nome:c.urna)}</b><br><span class="small mut">${esc(c.partido)}</span></td><td>${esc(resTxt(c.resultado))}</td><td><span class="ok-t">${esc(c.registro)}</span></td><td>${c.cassacao?`<b class="warn">${esc(c.cassacao)}</b>`:"nenhuma"}</td><td class="n">${fmt(c.votos)}</td><td class="n">${c.bens.length?brl(c.bens_total):`<span class="mut">${c.declarou_bens?"nenhum listado":"declarou não ter"}</span>`}</td></tr>`}).join("")+"</tbody>";
+ if(!atual){$("ttab").innerHTML=`<p class="empty">Estes dados são da eleição de 2024 e valem para o mandato 2025–2028. Escolha esse mandato no menu.</p>`;$("tsenota").textContent="";return}
+ $("ttab").innerHTML=lst.map(c=>{const v=V.find(x=>x.id===c.pid&&x.l===leg)||{nome:c.urna};return `<button class="card tcard" data-id="${c.pid}">
+  <span class="who">${foto(v)}<span><b>${esc(v.nome)}</b><span>${esc(c.partido)} · ${esc(resTxt(c.resultado))}</span></span></span>
+  <span class="st">
+   <span><small>Registro</small><b class="ok-t">${esc(c.registro)}</b></span>
+   <span><small>Cassação</small><b class="${c.cassacao?"warn":""}">${c.cassacao?esc(c.cassacao):"Nenhuma"}</b></span>
+   <span><small>Votos em 2024</small><b>${fmt(c.votos)}</b></span>
+   <span><small>Bens declarados</small><b>${c.bens.length?brl(c.bens_total):`<span class="mut">${c.declarou_bens?"nenhum listado":"declarou não ter"}</span>`}</b></span>
+  </span></button>`}).join("");
  $("tsenota").textContent=`Fonte: dados abertos do TSE (cdn.tse.jus.br), arquivos gerados em ${TSE.gerado_tse}. Bens são os declarados pelo próprio candidato no registro, pelo valor que ele informou. Suplentes aparecem com o resultado de 2024 e entraram depois na Câmara.`;
 }
 const EXEC=["Nezinho Farias","Francisco César de Sousa"];
