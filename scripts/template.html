@@ -76,6 +76,10 @@ button{font:inherit;cursor:pointer}
 .stats b{display:block;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
 .stats span{font-size:12px;color:var(--mut)}
 .warn{color:var(--acc)}
+.upd{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 16px;padding:7px 12px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:14px;color:var(--lead)}
+.upd b{color:var(--ink)}.upd i{font-style:normal;width:8px;height:8px;border-radius:50%;background:var(--blue);flex:none}
+.sal{border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:10px;padding:12px 16px;margin:10px 0 6px;background:var(--card);max-width:80ch}
+.sal p{margin:0}.sal p+p{margin-top:6px;font-size:14px;color:var(--mut)}.sal b{font-size:1.15em}
 .pods{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .pod{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--card)}
 .pod h3{margin:0 0 4px}.pod .sub{margin:0 0 14px;color:var(--mut);font-size:.9rem}
@@ -228,6 +232,7 @@ summary{font-weight:700;cursor:pointer}
 </nav>
 <main>
 <section id="inicio">
+ <p class="upd" id="upd"></p>
  <h1 id="h1">O que os vereadores de Horizonte fizeram desde a posse</h1>
  <p class="lead">Presença, projetos de lei, pedidos para os bairros, homenagens e votos de cada vereador, tirados do sistema oficial da Câmara Municipal de Horizonte. Nada é digitado à mão.</p>
  <div class="kpis" id="kpis"></div>
@@ -261,18 +266,19 @@ summary{font-weight:700;cursor:pointer}
 <section id="podio">
  <h2 id="ptitle">Pódio</h2>
  <div class="pods">
-  <div class="pod bad"><h3>Mais faltas</h3><p class="sub">Quem mais faltou às sessões. Licenças (4 ou mais faltas seguidas) não entram. No empate, fica à frente quem faltou a uma parte maior das sessões.</p><div class="steps" id="pfaltas"></div><p class="rest" id="rfaltas"></p></div>
+  <div class="pod bad"><h3>Mais faltas sem justificativa</h3><p class="sub">Conta por sessão. Faltas com justificativa registrada na Câmara (saúde, missão oficial, luto etc.) e licenças (4 ou mais faltas seguidas) não entram. No empate, fica à frente quem faltou a uma parte maior das sessões.</p><div class="steps" id="pfaltas"></div><p class="rest" id="rfaltas"></p></div>
   <div class="pod good"><h3>Mais projetos de lei</h3><p class="sub">Quem mais apresentou projetos de lei, como autor ou coautor.</p><div class="steps" id="pleis"></div><p class="rest" id="rleis"></p></div>
  </div>
 </section>
 
 <section id="vereadores">
  <h2 id="vtitle">Os vereadores</h2>
+ <div class="sal" id="sal"></div>
  <div class="tools">
   <input type="search" id="vq" placeholder="Buscar pelo nome" aria-label="Buscar vereador">
   <select id="vp" aria-label="Partido"></select>
   <select id="vo" aria-label="Ordenar">
-   <option value="nome">Ordenar por nome</option><option value="faltas">Mais faltas</option><option value="leis">Mais projetos de lei</option>
+   <option value="nome">Ordenar por nome</option><option value="fsj">Mais faltas sem justificativa</option><option value="leis">Mais projetos de lei</option>
    <option value="pedidos">Mais pedidos</option><option value="homenagens">Mais homenagens</option><option value="nao">Mais votos "não"</option>
   </select>
  </div>
@@ -334,13 +340,15 @@ summary{font-weight:700;cursor:pointer}
 <section id="metodo">
  <h2>De onde vêm os números</h2>
  <details open><summary>A fonte</summary><p>Os seletores de mandato e de ano, no menu à esquerda, valem para todas as seções, menos o Histórico, que mostra tudo. Tudo sai do SAPL, o sistema oficial da Câmara Municipal de Horizonte (sapl.horizonte.ce.leg.br), pela API pública. Cada pedido tem link para a ficha oficial, onde dá para conferir.</p></details>
- <details><summary>Presença e faltas</summary><p>Conta sessões ordinárias e extraordinárias com presença registrada. O vereador está presente se aparece na lista de presença da abertura ou da ordem do dia. Sequências de 4 ou mais sessões seguidas sem presença são tratadas como licença ou afastamento e não entram como falta. Suplentes contam só no período em que estiveram no cargo.</p></details>
+ <details><summary>Presença e faltas</summary><p>Conta sessões ordinárias e extraordinárias com presença registrada. O vereador está presente se aparece na lista de presença da abertura ou da ordem do dia. Sequências de 4 ou mais sessões seguidas sem presença são tratadas como licença ou afastamento e não entram como falta. Suplentes contam só no período em que estiveram no cargo. A falta é contada por sessão. O ranking e os cartões usam as faltas sem justificativa: quando a Câmara registra uma justificativa de ausência (tratamento de saúde, missão oficial, luto, interesse particular, aniversário ou "não informado"), a falta aparece à parte, como justificada. É a mesma regra da lei do subsídio, que só desconta do salário a falta sem justificativa.</p></details>
  <details><summary>Homenagem ou trabalho</summary><p>Projetos de lei, de lei complementar e emendas à Lei Orgânica contam como projeto de lei, menos os que só dão nome a rua ou declaram utilidade pública. Requerimentos e indicações contam como pedido à Prefeitura, menos os de aplauso, congratulação ou pesar. Títulos de cidadão, comendas, moções e nomes de rua contam como homenagem. Propostas com vários autores contam para todos eles.</p></details>
  <details><summary>Pedidos por bairro e rua</summary><p>O bairro e a rua são lidos do texto do pedido, com grafias diferentes agrupadas (ex.: Malcozinhado e Mal Cozinhado). Um pedido que cita mais de um bairro aparece em todos. A lista junta os 20 bairros dos CEPs dos Correios e as localidades citadas pelos vereadores.</p></details>
  <details><summary>Sessões e resultados</summary><p>Cada sessão mostra as matérias do Expediente e da Ordem do Dia, com o resultado registrado pela Câmara (aprovado, rejeitado, lido, retirado etc.) e o placar. "Sem resultado registrado" quer dizer que a matéria entrou na pauta mas o sistema não traz o desfecho.</p></details>
  <details><summary>Emendas parlamentares</summary><p>Vêm do arquivo de emendas do Portal da Transparência, da Controladoria-Geral da União. Conta o valor que foi de fato pago à Prefeitura de Horizonte, ao Fundo Municipal de Saúde e a associações da cidade, não o valor prometido. Empresas de Horizonte que venderam produtos pagos com emendas de outras cidades ficam de fora. O objeto vem do plano de trabalho ou do convênio de cada emenda, quando existe. Emendas de bancada, de comissão e de relator geral são coletivas e não dizem qual parlamentar indicou.</p></details>
  <details><summary>Votos</summary><p>Só votações nominais registradas no sistema. "Não votou" inclui ausência no momento da votação e o presidente da sessão, que em geral só vota para desempatar.</p></details>
- <details><summary>Salário</summary><p>O valor do subsídio dos vereadores ainda não foi incluído. Ele não está na API da Câmara e precisa ser confirmado na lei de fixação ou no Portal da Transparência.</p></details>
+ <details><summary>Salário</summary><p>O subsídio não vem pela API da Câmara. O valor mostrado é o fixado em lei para cada mandato, tirado do texto da lei no SAPL (Lei nº 1.578/2023 para 2025–2028; Projeto de Lei nº 46/2020 para 2021–2024). O valor pago mês a mês, com as correções anuais e os descontos de falta, fica no Portal da Transparência da Câmara e ainda não foi conferido aqui.</p></details>
+ <details><summary>Privacidade</summary><p>Este site não usa cookies, pixel de anúncio nem ferramenta de estatística de visitas, e não pede nenhum dado de quem visita. A página carrega a fonte do Google Fonts e o mapa do Google Maps, e esses serviços recebem o endereço de internet de quem abre a página, como acontece em qualquer site que os usa.</p></details>
+ <details><summary>Atualização</summary><p>Os dados são baixados do SAPL todos os dias, de madrugada, por um robô no GitHub. A data da última atualização aparece no topo da página.</p></details>
  <details><summary>Achou um erro?</summary><p>Este é um protótipo independente, sem vínculo com a Câmara, a Prefeitura ou partidos. Se um número estiver errado, confira na ficha oficial e avise para corrigirmos.</p></details>
 </section>
 </main>
@@ -367,7 +375,9 @@ try{const s=localStorage.getItem("rh-leg");if(s&&D.legs[s])leg=+s}catch(e){}
 $("leg").innerHTML=LEGS.map(l=>`<option value="${l}">${esc(D.legs[l].nome)}${l===LEGS[0]?" (atual)":""}</option>`).join("");
 $("leg").value=leg;
 try{const a=localStorage.getItem("rh-ano");if(a)ano=a}catch(e){}
-$("foot").textContent="Dados do SAPL até a sessão de "+fdate(D.ultima_sessao)+". Protótipo independente.";
+const gerado=(()=>{const g=D.gerado||"";return g.length>10?fdate(g.slice(0,10))+" às "+g.slice(11,13)+"h"+g.slice(14,16):fdate(g)})();
+$("upd").innerHTML=`<i></i><span>Dados atualizados em <b>${esc(gerado)}</b></span><span>Última sessão no sistema da Câmara: <b>${esc(fdate(D.ultima_sessao))}</b></span>`;
+$("foot").textContent="Dados atualizados em "+gerado+". Última sessão no SAPL: "+fdate(D.ultima_sessao)+". Protótipo independente.";
 
 const authors=m=>m.p.map(p=>pname[p]||"").filter(Boolean).concat(m.x).join(", ");
 const link=m=>`${SAPL}/materia/${m.id}`;
@@ -381,7 +391,7 @@ function legV(){
  return V.filter(v=>v.l===leg).map(v=>{
   const mine=mm.filter(m=>m.p.includes(v.id)),c=k=>mine.filter(m=>m.c===k).length;
   const y=ano?(v.anos[ano]||{sessoes:0,presencas:0,faltas:0,justificadas:0,sim:0,nao:0,abst:0,naovotou:0}):{};
-  return {...v,...y,leis:c("lei"),pedidos:c("pedido"),homenagens:c("homenagem"),outros:c("outro")};
+  const o={...v,...y,leis:c("lei"),pedidos:c("pedido"),homenagens:c("homenagem"),outros:c("outro")};o.fsj=o.faltas-o.justificadas;return o;
  }).filter(v=>!ano||v.sessoes||v.sim+v.nao+v.abst+v.naovotou||v.leis+v.pedidos+v.homenagens+v.outros);
 }
 function anos(){
@@ -474,7 +484,7 @@ const foto=v=>v.foto?`<img src="${esc(v.foto)}" alt="" loading="lazy" onerror="t
 function podio(){
  const vv=legV().filter(v=>v.sessoes>0||v.leis>0);
  $("ptitle").textContent="Pódio "+per();
- const pct=v=>v.sessoes?Math.round(100*v.faltas/v.sessoes):0;
+ const pct=v=>v.sessoes?Math.round(100*v.fsj/v.sessoes):0;
  const draw=(id,rid,key,sort,lab,tag1,unit)=>{
   const all=vv.filter(v=>v[key]>0).sort(sort),r=all.slice(0,5);
   if(!r.length){$(id).innerHTML=`<p class="empty" style="grid-column:1/-1">Ninguém com ${lab} neste período.</p>`;$(rid).textContent="";return}
@@ -484,12 +494,20 @@ function podio(){
    <span class="bk"><i>${n}º lugar${tie?" (empate)":""}</i><b>${v[key]}</b><span>${unit(v)}</span></span></button>`}).join("");
   $(rid).textContent="";
  };
- draw("pfaltas","rfaltas","faltas",(a,b)=>b.faltas-a.faltas||pct(b)-pct(a)||a.nome.localeCompare(b.nome),"faltas","Campeão de faltas",v=>`faltas em ${v.sessoes} sessões · ${pct(v)}%`);
+ draw("pfaltas","rfaltas","fsj",(a,b)=>b.fsj-a.fsj||pct(b)-pct(a)||a.nome.localeCompare(b.nome),"faltas sem justificativa","Campeão de faltas",v=>`de ${v.sessoes} sessões (${pct(v)}%)${v.justificadas?` · +${v.justificadas} justificada${v.justificadas>1?"s":""}`:""}`);
  draw("pleis","rleis","leis",(a,b)=>b.leis-a.leis||a.nome.localeCompare(b.nome),"projetos de lei","Campeão de leis",v=>v.leis===1?"projeto de lei":"projetos de lei");
 }
 $("podio").addEventListener("click",e=>{const c=e.target.closest(".step");if(c)detalhe(+c.dataset.id)});
 
+const SAL={11:{v:"R$ 13.202,55",lei:"Lei nº 1.578/2023",url:"https://sapl.horizonte.ce.leg.br/media/sapl/public/normajuridica/2023/1643/lei_no_1.578_2023_cumprimento_estatuido.pdf",nota:"É o teto fixado em 2023 para 2025–2028, igual a 40% do salário de deputado estadual. Ele é corrigido todo ano pelo mesmo índice dos servidores da Prefeitura, e a Mesa Diretora pode fixar um valor menor se a receita não comportar."},
+ 9:{v:"R$ 10.125,00",lei:"Projeto de Lei nº 46/2020",url:"https://sapl.horizonte.ce.leg.br/media/sapl/public/materialegislativa/2020/643/pl_0046-2020.pdf",nota:"Valor fixado em 2020 para 2021–2024. Na folha publicada pela Câmara em maio de 2024, os vereadores recebiam R$ 10.125,00 e o presidente, R$ 12.495,27."}};
+function salario(){
+ const s=SAL[leg];
+ $("sal").hidden=!s; if(!s)return;
+ $("sal").innerHTML=`<p>Salário (subsídio) de cada vereador: <b>${s.v}</b> por mês, pela <a href="${s.url}" target="_blank" rel="noopener">${s.lei}</a>.</p><p>${s.nota} Cada falta sem justificativa até a última sessão ordinária do mês é descontada em 1/30 do subsídio, segundo a mesma lei.</p>`;
+}
 function vereadores(){
+ salario();
  const q=norm($("vq").value),p=$("vp").value,o=$("vo").value;
  let vv=legV().filter(v=>norm(v.nome+" "+v.completo).includes(q)&&(!p||v.partido===p));
  vv.sort(o==="nome"?(a,b)=>a.nome.localeCompare(b.nome):(a,b)=>(b[o]-a[o])||a.nome.localeCompare(b.nome));
@@ -497,7 +515,7 @@ function vereadores(){
  $("vgrid").innerHTML=vv.map(v=>`<button class="card" data-id="${v.id}">
   <span class="who">${foto(v)}<span><b>${esc(v.nome)}</b><span>${esc(v.partido||"sem partido")} · ${v.titular?"titular":"suplente"}${v.ativo?"":leg===LEGS[0]?" · fora do cargo hoje":""}</span></span></span>
   <span class="stats">
-   <span><b class="${v.faltas>=10?"warn":""}">${v.faltas}</b><span>faltas em ${v.sessoes}</span></span>
+   <span><b class="${v.fsj>=10?"warn":""}">${v.fsj}</b><span>faltas sem justificativa em ${v.sessoes}${v.justificadas?` (+${v.justificadas} justificadas)`:""}</span></span>
    <span><b>${v.leis}</b><span>projetos de lei</span></span>
    <span><b>${v.pedidos}</b><span>pedidos</span></span>
    <span><b>${v.homenagens}</b><span>homenagens</span></span>

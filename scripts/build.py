@@ -165,7 +165,8 @@ for s0 in sorted(ses,key=lambda s:(s["data_inicio"],s["id"])):
 for x in M: x["res"]=MRES.get(x["id"],"")
 LG={l:{"nome":legs[l]["__str__"].replace("(Atual)","").strip(),"ini":legs[l]["data_inicio"],"fim":legs[l]["data_fim"],"sessoes":SESS[l],"anos":SESSY[l]} for l in LEGS}
 last=max(s["data_inicio"] for s in ses)
-out={"gerado":"2026-12-20","ultima_sessao":last,"legs":LG,"vereadores":VER,"materias":M,"nao":NAO,"cep":sorted(CEP),"sessoes":SES,"bairros":[b for b,_ in B]}
+import datetime
+out={"gerado":datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).strftime("%Y-%m-%dT%H:%M"),"ultima_sessao":last,"legs":LG,"vereadores":VER,"materias":M,"nao":NAO,"cep":sorted(CEP),"sessoes":SES,"bairros":[b for b,_ in B]}
 json.dump(out,open("/tmp/radar/data.json","w"),ensure_ascii=False,separators=(",",":"))
 import os; print(os.path.getsize("/tmp/radar/data.json"))
 for v in sorted([v for v in VER if v["l"]==11],key=lambda v:-v["faltas"]): print(v["nome"],v["partido"],v["sessoes"],v["faltas"],v["leis"],v["pedidos"],v["homenagens"],v["bairro_pedidos"],v["sim"],v["nao"],v["naovotou"],v["ativo"])

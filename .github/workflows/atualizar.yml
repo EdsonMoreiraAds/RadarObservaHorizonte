@@ -1,0 +1,36 @@
+name: Atualizar dados do SAPL
+
+on:
+  schedule:
+    - cron: "0 6 * * *"   # todo dia às 3h de Horizonte (6h UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Baixar do SAPL e montar o index.html
+        run: python3 scripts/atualizar.py
+      - name: Salvar se mudou
+        run: |
+          if git diff --quiet index.html; then
+            echo "Nada mudou."
+            exit 0
+          fi
+          git config user.name "Robô do Radar"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Dados do SAPL atualizados em $(TZ=America/Fortaleza date '+%d/%m/%Y %H:%M')"
+          git push
