@@ -76,6 +76,22 @@ button{font:inherit;cursor:pointer}
 .stats b{display:block;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
 .stats span{font-size:12px;color:var(--mut)}
 .warn{color:var(--acc)}
+.tse{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:14px 0;background:var(--soft)}
+.tse h3{margin:0 0 6px;font-size:1rem}.tse p{margin:4px 0;font-size:14px}
+.ok-t{color:#0e6e99;font-weight:700}:root[data-mode=dark] .ok-t{color:var(--blue)}
+.ttab td,.ttab th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.ttab td.n,.ttab th.n{text-align:right}
+.lim{border-left:4px solid var(--acc);background:var(--soft);padding:12px 16px;border-radius:0 8px 8px 0;max-width:80ch;margin:14px 0}
+.lim p{margin:0 0 8px}.lim p:last-child{margin:0}
+.pcards{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin:16px 0}
+.pcard{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--card);display:flex;flex-direction:column;gap:10px}
+.pcard.main{border-top:5px solid var(--blue)}
+.pcard .hd{display:flex;gap:14px;align-items:center}.pcard .av{width:64px;height:64px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:22px;flex:none}
+.pcard .hd b{font-size:1.25rem;display:block}.pcard .hd span{color:var(--mut);font-size:14px}
+.pcard dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:14px}.pcard dt{color:var(--mut)}.pcard dd{margin:0;font-weight:600}
+.pcard details{font-size:14px}.pcard details li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:4px 0}
+.pcard ul{list-style:none;margin:6px 0 0;padding:0}
+.pkpis{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.pkpis span{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--card)}.pkpis b{display:block;font-size:1.6rem;line-height:1.1}
+@media(max-width:900px){.pcards{grid-template-columns:1fr}}
 .upd{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 16px;padding:7px 12px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:14px;color:var(--lead)}
 .upd b{color:var(--ink)}.upd i{font-style:normal;width:8px;height:8px;border-radius:50%;background:var(--blue);flex:none}
 .sal{border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:10px;padding:12px 16px;margin:10px 0 6px;background:var(--card);max-width:80ch}
@@ -224,7 +240,9 @@ summary{font-weight:700;cursor:pointer}
   <li><a href="#vereadores">Os vereadores</a></li>
   <li><a href="#sessoes">As sessões</a></li>
   <li><a href="#votos">Quem votou "não"</a></li>
+  <li><a href="#tse">Justiça Eleitoral</a></li>
   <li><a href="#historico">Histórico desde 2017</a></li>
+  <li><a href="#prefeito">O prefeito</a></li>
   <li><a href="#emendas">Quem mandou verba</a></li>
   <li><a href="#metodo">De onde vêm os números</a></li>
  </ul>
@@ -305,6 +323,14 @@ summary{font-weight:700;cursor:pointer}
  <div class="list" id="nlist"></div>
 </section>
 
+<section id="tse">
+ <h2>Situação na Justiça Eleitoral</h2>
+ <p class="lead">O que o TSE registra sobre cada vereador do mandato atual na eleição de 2024: o registro da candidatura, cassação, votos e bens declarados.</p>
+ <div class="lim"><p><b>O que estes dados não mostram.</b> O TSE publica a situação da candidatura e as decisões da Justiça Eleitoral sobre ela. Ele não lista processos criminais, cíveis ou de improbidade em outros tribunais.</p><p>Para saber se alguém responde a um desses processos, é preciso consultar cada tribunal pelo nome, e nomes iguais costumam gerar erro. Por isso o Radar não publica essa lista. Para conferir, use a consulta pública do <a href="https://www.tjce.jus.br" target="_blank" rel="noopener">TJCE</a> e da <a href="https://www.trf5.jus.br" target="_blank" rel="noopener">Justiça Federal</a>.</p></div>
+ <div class="scroll"><table class="ttab" id="ttab"></table></div>
+ <p class="small mut" id="tsenota"></p>
+</section>
+
 <section id="historico">
  <h2>Histórico desde 2017</h2>
  <p class="lead">Três mandatos lado a lado, e cada ano separado. Para ver os vereadores de um mandato ou de um ano, use os seletores no menu à esquerda: todas as seções mudam juntas.</p>
@@ -314,6 +340,18 @@ summary{font-weight:700;cursor:pointer}
  <div class="legend"><span class="c-lei">Projetos de lei</span><span class="c-ped">Pedidos</span><span class="c-hom">Homenagens</span></div>
  <div class="years" id="years"></div>
  <div style="height:30px"></div>
+</section>
+
+<section id="prefeito">
+ <h2>O prefeito</h2>
+ <p class="lead">Quem governa Horizonte, quanto ganha, o que declarou ao TSE e os projetos que a Prefeitura mandou para a Câmara.</p>
+ <div class="pcards" id="pcards"></div>
+ <h3 style="margin-top:26px">Eleição para prefeito em 2024</h3>
+ <div class="rows" id="peleicao"></div>
+ <h3 style="margin-top:30px" id="pptitle">Projetos da Prefeitura na Câmara</h3>
+ <div class="pkpis" id="ppkpis"></div>
+ <div class="tools"><input type="search" id="ppq" placeholder="Buscar nos projetos da Prefeitura" aria-label="Buscar nos projetos da Prefeitura"></div>
+ <div class="list" id="pplist"></div>
 </section>
 
 <section id="emendas">
@@ -356,6 +394,7 @@ summary{font-weight:700;cursor:pointer}
 <dialog id="dlg"><div class="dlg" id="dlgc"></div></dialog>
 
 <script id="data" type="application/json">__DATA__</script>
+<script id="tse-data" type="application/json">__TSE__</script>
 <script>
 {
 const D=JSON.parse(document.getElementById("data").textContent);
@@ -531,6 +570,59 @@ function detalhe(id){
  dv=legV().find(v=>v.id===id);dcls="todos";drawDlg();
  $("dlg").showModal();
 }
+const TSE=(()=>{try{return JSON.parse(document.getElementById("tse-data").textContent)}catch(e){return null}})();
+const brl=v=>"R$ "+Number(v).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+const cnj=p=>p&&p.length===20?`${p.slice(0,7)}-${p.slice(7,9)}.${p.slice(9,13)}.${p.slice(13,14)}.${p.slice(14,16)}.${p.slice(16)}`:p||"";
+const tseDe=id=>TSE&&TSE.candidatos.find(c=>c.pid===id);
+const bensTxt=c=>c.bens.length?`${brl(c.bens_total)} (${c.bens.length} ${c.bens.length>1?"itens":"item"})`:c.declarou_bens?"nenhum bem listado":"declarou não ter bens";
+const resTxt=r=>r.replace(/^Eleito por qp$/i,"Eleito pelo quociente partidário").replace(/^Eleito por média$/i,"Eleito pela média");
+function tseBox(c){
+ if(!c)return"";
+ return `<div class="tse"><h3>Na Justiça Eleitoral (eleição de 2024)</h3>
+ <p>Registro da candidatura: <span class="ok-t">${esc(c.registro||"sem informação")}</span> · Resultado: ${esc(resTxt(c.resultado))} · ${fmt(c.votos)} votos${c.reeleicao?" · tentava a reeleição":""}</p>
+ <p>Cassação: ${c.cassacao?`<b class="warn">${esc(c.cassacao)}</b>`:"nenhuma registrada"} · Bens declarados: ${esc(bensTxt(c))}</p>
+ <p class="small mut">Processo de registro nº ${esc(cnj(c.processo))}. Fonte: dados abertos do TSE. Não inclui processos em outros tribunais.</p></div>`;
+}
+function tse(){
+ if(!TSE){$("ttab").innerHTML="";return}
+ const atual=leg===LEGS[0];
+ const vv=legV(),lst=TSE.candidatos.filter(c=>c.cargo==="Vereador"&&(!atual||vv.some(v=>v.id===c.pid))).sort((a,b)=>a.urna.localeCompare(b.urna));
+ if(!atual){$("ttab").innerHTML=`<tr><td>Estes dados são da eleição de 2024 e valem para o mandato 2025–2028. Escolha esse mandato no menu.</td></tr>`;$("tsenota").textContent="";return}
+ $("ttab").innerHTML=`<thead><tr><th>Vereador</th><th>Eleição 2024</th><th>Registro</th><th>Cassação</th><th class="n">Votos</th><th class="n">Bens declarados</th></tr></thead><tbody>`+
+  lst.map(c=>{const v=V.find(x=>x.id===c.pid&&x.l===leg);return `<tr><td><b>${esc(v?v.nome:c.urna)}</b><br><span class="small mut">${esc(c.partido)}</span></td><td>${esc(resTxt(c.resultado))}</td><td><span class="ok-t">${esc(c.registro)}</span></td><td>${c.cassacao?`<b class="warn">${esc(c.cassacao)}</b>`:"nenhuma"}</td><td class="n">${fmt(c.votos)}</td><td class="n">${c.bens.length?brl(c.bens_total):`<span class="mut">${c.declarou_bens?"nenhum listado":"declarou não ter"}</span>`}</td></tr>`}).join("")+"</tbody>";
+ $("tsenota").textContent=`Fonte: dados abertos do TSE (cdn.tse.jus.br), arquivos gerados em ${TSE.gerado_tse}. Bens são os declarados pelo próprio candidato no registro, pelo valor que ele informou. Suplentes aparecem com o resultado de 2024 e entraram depois na Câmara.`;
+}
+const EXEC=["Nezinho Farias","Francisco César de Sousa"];
+const SALP={pref:"R$ 25.654,37",vice:"R$ 16.247,77",lei:"Lei nº 1.641/2024",url:"https://sapl.horizonte.ce.leg.br/media/sapl/public/normajuridica/2024/1748/lei_no_1.641_2024_-_subsidios_do_executivo.pdf"};
+let ppShow=30;
+function prefeito(){
+ if(TSE){
+  const P=TSE.candidatos.filter(c=>c.cargo==="Prefeito"),VI=TSE.candidatos.filter(c=>c.cargo==="Vice-prefeito");
+  const ep=P.find(c=>/^Eleito/.test(c.resultado)),ev=VI.find(c=>/^Eleito/.test(c.resultado));
+  const card=(c,main,sal)=>c?`<div class="pcard ${main?"main":""}"><div class="hd"><span class="av">${esc(c.urna.replace(/^Dr\. /,"")[0])}</span><span><b>${esc(c.urna)}</b><span>${esc(c.cargo)} · ${esc(c.partido)} · ${esc(c.nome)}</span></span></div>
+   <dl><dt>Mandato</dt><dd>2025–2028${c.reeleicao?" (reeleito)":""}</dd>${c.votos?`<dt>Votos</dt><dd>${fmt(c.votos)} (${String(c.pct).replace(".",",")}% dos votos válidos)</dd>`:""}
+   <dt>Salário</dt><dd>${sal} por mês (<a href="${SALP.url}" target="_blank" rel="noopener">${SALP.lei}</a>)</dd>
+   ${c.idade_posse?`<dt>Idade na posse</dt><dd>${c.idade_posse} anos</dd>`:""}<dt>Escolaridade</dt><dd>${esc(c.instrucao)}</dd><dt>Ocupação declarada</dt><dd>${esc(c.ocupacao)}</dd>
+   <dt>Registro no TSE</dt><dd><span class="ok-t">${esc(c.registro)}</span> · cassação: ${c.cassacao?esc(c.cassacao):"nenhuma registrada"}</dd>
+   <dt>Bens declarados</dt><dd>${esc(bensTxt(c))}</dd></dl>
+   ${c.bens.length?`<details><summary>Ver os bens (tipo e valor)</summary><ul>${c.bens.map(b=>`<li><span>${esc(b[0])}</span><b>${brl(b[1])}</b></li>`).join("")}</ul></details>`:""}
+   <p class="small mut">Processo de registro nº ${esc(cnj(c.processo))}.</p></div>`:"";
+  $("pcards").innerHTML=card(ep,true,SALP.pref)+card(ev,false,SALP.vice);
+  const max=Math.max(...P.map(c=>c.votos));
+  $("peleicao").innerHTML=P.map(c=>`<div class="row"><span class="nm">${esc(c.urna)} <small class="mut">${esc(c.partido)}</small></span><div class="bar" style="width:${(c.votos/max*100).toFixed(1)}%;height:22px;border-radius:4px;background:${/^Eleito/.test(c.resultado)?"#1b8dc2":"var(--mut)"}"></div><span>${String(c.pct).replace(".",",")}%</span></div>`).join("")+`<p class="small mut">Votos nominais válidos no 1º turno. Fonte: TSE.</p>`;
+ }
+ const all=legM().filter(m=>m.x.some(x=>EXEC.includes(x))).sort((a,b)=>b.d.localeCompare(a.d));
+ const autor=[...new Set(all.flatMap(m=>m.x.filter(x=>EXEC.includes(x))))].join(", ");
+ $("pptitle").textContent="Projetos da Prefeitura na Câmara "+per();
+ const ap=all.filter(m=>/^Aprovado/.test(m.res)).length,vt=all.filter(m=>m.t==="Veto").length;
+ $("ppkpis").innerHTML=`<span><b>${all.length}</b>projetos enviados</span><span><b>${ap}</b>aprovados</span><span><b>${all.filter(m=>!m.res).length}</b>sem resultado registrado</span><span><b>${vt}</b>vetos</span>`+(autor?`<span class="small mut" style="border:0;background:none;padding:10px 0">Autor no sistema da Câmara: ${esc(autor)}</span>`:"");
+ const q=norm($("ppq").value.trim());
+ const lst=q?all.filter(m=>norm(m.e+" "+m.t+" "+m.n).includes(q)):all;
+ $("pplist").innerHTML=lst.slice(0,ppShow).map(itemHTML).join("")+(lst.length>ppShow?`<button class="more" id="ppmore">Mostrar mais (${lst.length-ppShow})</button>`:"")||`<p class="empty">Nenhum projeto da Prefeitura neste período.</p>`;
+ const mb=$("ppmore");if(mb)mb.onclick=()=>{ppShow+=30;prefeito()};
+}
+$("ppq").addEventListener("input",()=>{ppShow=30;prefeito()});
+
 function drawDlg(){
  const v=dv; if(!v)return;
  const mm=legM().filter(m=>m.p.includes(v.id)).sort((a,b)=>b.d.localeCompare(a.d));
@@ -538,6 +630,7 @@ function drawDlg(){
  const nao=D.nao.filter(n=>n.p===v.id&&n.l===leg&&(!ano||n.d.slice(0,4)===ano));
  $("dlgc").innerHTML=`<button class="x" id="dx">Fechar</button>
   <div class="who">${foto(v)}<span><b>${esc(v.nome)}</b><span>${esc(v.completo)} · ${esc(v.partido||"sem partido")}</span></span></div>
+  ${leg===LEGS[0]?tseBox(tseDe(v.id)):""}
   <p class="small mut"><b>Números ${esc(per())}.</b> No cargo de ${fdate(v.inicio)} a ${fdate(v.fim)}${v.licenca?` · ${v.licenca} sessões tratadas como licença`:""}. ${esc(v.obs)}</p>
   <div class="stats">
    <span><b>${v.presencas}</b><span>presenças</span></span><span><b>${v.faltas}</b><span>faltas (${v.justificadas} justificadas)</span></span><span><b>${v.sim}</b><span>votos "sim"</span></span>
@@ -611,7 +704,7 @@ function historico(){
  $("years").innerHTML=yk.map(y=>{const o=ys[y],t=o.lei+o.pedido+o.homenagem;return `<div class="yr" title="${y}: ${o.lei} leis, ${o.pedido} pedidos, ${o.homenagem} homenagens"><strong>${t}</strong>${[["hom",o.homenagem],["ped",o.pedido],["lei",o.lei]].map(([k,n])=>`<i class="c-${k}" style="height:${(n/max*85).toFixed(1)}%;background:var(--c)"></i>`).join("")}<em>${y}</em></div>`}).join("");
 }
 
-function all(){anos();inicio();bairroChips();bairroList();setMap();problema();homenagem();partidos();podio();vereadores();sessoesSel();sessoes();votos();historico()}
+function all(){anos();inicio();bairroChips();bairroList();setMap();problema();homenagem();partidos();podio();vereadores();sessoesSel();sessoes();votos();tse();historico();prefeito()}
 $("leg").addEventListener("change",e=>{leg=+e.target.value;ano="";try{localStorage.setItem("rh-leg",leg);localStorage.setItem("rh-ano","")}catch(x){}bsel="";all()});
 $("ano").addEventListener("change",e=>{ano=e.target.value;try{localStorage.setItem("rh-ano",ano)}catch(x){}bsel="";all()});
 

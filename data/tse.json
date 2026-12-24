@@ -1,0 +1,750 @@
+{
+ "fonte": "Dados abertos do TSE, eleições municipais de 2024",
+ "gerado_tse": "23/12/2026",
+ "candidatos": [
+  {
+   "sq": "60002004923",
+   "cargo": "Prefeito",
+   "urna": "Nezinho Farias",
+   "nome": "Manoel Gomes de Farias Neto",
+   "partido": "PSB",
+   "pid": null,
+   "resultado": "Eleito",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": true,
+   "idade_posse": 65,
+   "ocupacao": "Prefeita/prefeito",
+   "instrucao": "Ensino médio incompleto",
+   "processo": "06002165520246060078",
+   "declarou_bens": true,
+   "votos": 36398,
+   "bens": [
+    [
+     "Prédio comercial",
+     320800.0
+    ],
+    [
+     "Prédio comercial",
+     304470.0
+    ],
+    [
+     "Casa",
+     301950.0
+    ],
+    [
+     "Terreno",
+     250930.0
+    ],
+    [
+     "Casa",
+     166800.0
+    ],
+    [
+     "Terreno",
+     157140.0
+    ],
+    [
+     "Terreno",
+     151450.0
+    ],
+    [
+     "Terreno",
+     102200.0
+    ],
+    [
+     "Terreno",
+     62600.0
+    ],
+    [
+     "Terreno",
+     55570.0
+    ],
+    [
+     "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+     30000.0
+    ],
+    [
+     "Casa",
+     15500.0
+    ]
+   ],
+   "bens_total": 1919410.0,
+   "pct": 73.1
+  },
+  {
+   "sq": "60002008390",
+   "cargo": "Prefeito",
+   "urna": "Renan do Posto Coluna",
+   "nome": "Rhenan Cavalcante Assunção",
+   "partido": "PRD",
+   "pid": null,
+   "resultado": "Não eleito",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": false,
+   "idade_posse": 35,
+   "ocupacao": "Empresária/empresário",
+   "instrucao": "Superior incompleto",
+   "processo": "06002486020246060078",
+   "declarou_bens": true,
+   "votos": 10845,
+   "bens": [
+    [
+     "Quotas ou quinhões de capital",
+     250000.0
+    ],
+    [
+     "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+     20000.0
+    ],
+    [
+     "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+     8000.0
+    ]
+   ],
+   "bens_total": 278000.0,
+   "pct": 21.78
+  },
+  {
+   "sq": "60001914491",
+   "cargo": "Prefeito",
+   "urna": "Dr. Alexandre",
+   "nome": "Alexandre Holanda Sabino",
+   "partido": "PDT",
+   "pid": null,
+   "resultado": "Não eleito",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": false,
+   "idade_posse": 51,
+   "ocupacao": "Médica/médico",
+   "instrucao": "Superior completo",
+   "processo": "06000979420246060078",
+   "declarou_bens": true,
+   "votos": 2548,
+   "bens": [
+    [
+     "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+     74000.0
+    ],
+    [
+     "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+     50000.0
+    ],
+    [
+     "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+     8000.0
+    ]
+   ],
+   "bens_total": 132000.0,
+   "pct": 5.12
+  },
+  {
+   "sq": "60002004960",
+   "cargo": "Vereador",
+   "urna": "Jordan da Kátia Maia",
+   "nome": "Jordan Oliveira Maia",
+   "partido": "PSB",
+   "pid": 46,
+   "resultado": "Eleito por qp",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": false,
+   "idade_posse": 27,
+   "ocupacao": "Advogada/advogado",
+   "instrucao": "Superior completo",
+   "processo": "06002096320246060078",
+   "declarou_bens": true,
+   "votos": 2443,
+   "bens": [
+    [
+     "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+     50661.6
+    ],
+    [
+     "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+     12826.38
+    ]
+   ],
+   "bens_total": 63487.98
+  },
+  {
+   "sq": "60002005167",
+   "cargo": "Vereador",
+   "urna": "Edson Papinha",
+   "nome": "Edson Carlos de Almeida",
+   "partido": "PSD",
+   "pid": 21,
+   "resultado": "Eleito por qp",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": true,
+   "idade_posse": 44,
+   "ocupacao": "Vereadora/vereador",
+   "instrucao": "Ensino médio completo",
+   "processo": "06002356120246060078",
+   "declarou_bens": true,
+   "votos": 2245,
+   "bens": [],
+   "bens_total": 0
+  },
+  {
+   "sq": "60002004958",
+   "cargo": "Vereador",
+   "urna": "Valda Fernandes",
+   "nome": "Valdeli Fernandes de Almeida",
+   "partido": "PSB",
+   "pid": 3,
+   "resultado": "Eleito por qp",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": true,
+   "idade_posse": 65,
+   "ocupacao": "Vereadora/vereador",
+   "instrucao": "Superior incompleto",
+   "processo": "06002130320246060078",
+   "declarou_bens": false,
+   "votos": 2131,
+   "bens": [],
+   "bens_total": 0
+  },
+  {
+   "sq": "60002005162",
+   "cargo": "Vereador",
+   "urna": "Irmão Bento",
+   "nome": "José Luis Bento Dias",
+   "partido": "PSD",
+   "pid": 26,
+   "resultado": "Eleito por qp",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": true,
+   "idade_posse": 48,
+   "ocupacao": "Outros",
+   "instrucao": "Ensino médio completo",
+   "processo": "06002442320246060078",
+   "declarou_bens": true,
+   "votos": 1887,
+   "bens": [],
+   "bens_total": 0
+  },
+  {
+   "sq": "60002005176",
+   "cargo": "Vereador",
+   "urna": "Diêgo Pinheiro",
+   "nome": "Diêgo Pinheiro de Oliveira da Silva",
+   "partido": "PSD",
+   "pid": 25,
+   "resultado": "Eleito por média",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": true,
+   "idade_posse": 37,
+   "ocupacao": "Outros",
+   "instrucao": "Superior completo",
+   "processo": "06002320920246060078",
+   "declarou_bens": true,
+   "votos": 1832,
+   "bens": [],
+   "bens_total": 0
+  },
+  {
+   "sq": "60002005065",
+   "cargo": "Vereador",
+   "urna": "Marden Marinho",
+   "nome": "Antonio Marden Xavier Marinho de Andrade",
+   "partido": "MDB",
+   "pid": 47,
+   "resultado": "Eleito por qp",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": false,
+   "idade_posse": 39,
+   "ocupacao": "Outros",
+   "instrucao": "Ensino médio incompleto",
+   "processo": "06002217720246060078",
+   "declarou_bens": true,
+   "votos": 1603,
+   "bens": [],
+   "bens_total": 0
+  },
+  {
+   "sq": "60001995701",
+   "cargo": "Vereador",
+   "urna": "Itaciana Andrade",
+   "nome": "Itaciana Carneiro Andrade",
+   "partido": "REPUBLICANOS",
+   "pid": 8,
+   "resultado": "Eleito por qp",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": false,
+   "idade_posse": 48,
+   "ocupacao": "Outros",
+   "instrucao": "Superior completo",
+   "processo": "06001931220246060078",
+   "declarou_bens": false,
+   "votos": 1469,
+   "bens": [],
+   "bens_total": 0
+  },
+  {
+   "sq": "60002037355",
+   "cargo": "Vereador",
+   "urna": "Alaecio Gomes",
+   "nome": "Alaecio Gomes Agostinho",
+   "partido": "UNIÃO",
+   "pid": 48,
+   "resultado": "Eleito por qp",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": false,
+   "idade_posse": 43,
+   "ocupacao": "Policial militar",
+   "instrucao": "Ensino médio completo",
+   "processo": "06002598920246060078",
+   "declarou_bens": true,
+   "votos": 1426,
+   "bens": [
+    [
+     "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+     260000.0
+    ]
+   ],
+   "bens_total": 260000.0
+  },
+  {
+   "sq": "60001995710",
+   "cargo": "Vereador",
+   "urna": "Adriana Silveira",
+   "nome": "Adriana Silveira da Silva",
+   "partido": "REPUBLICANOS",
+   "pid": 42,
+   "resultado": "Eleito por qp",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": true,
+   "idade_posse": 43,
+   "ocupacao": "Vereadora/vereador",
+   "instrucao": "Ensino médio completo",
+   "processo": "06001897220246060078",
+   "declarou_bens": false,
+   "votos": 1397,
+   "bens": [],
+   "bens_total": 0
+  },
+  {
+   "sq": "60001995704",
+   "cargo": "Vereador",
+   "urna": "Flavio da Coelce",
+   "nome": "Jose Flavio Cabral Lima",
+   "partido": "REPUBLICANOS",
+   "pid": 27,
+   "resultado": "Eleito por média",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": true,
+   "idade_posse": 50,
+   "ocupacao": "Vereadora/vereador",
+   "instrucao": "Ensino médio completo",
+   "processo": "06001974920246060078",
+   "declarou_bens": true,
+   "votos": 1314,
+   "bens": [
+    [
+     "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+     60000.0
+    ],
+    [
+     "Ações (inclusive as provenientes de linha telefônica)",
+     25000.0
+    ],
+    [
+     "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+     20000.0
+    ]
+   ],
+   "bens_total": 105000.0
+  },
+  {
+   "sq": "60001995702",
+   "cargo": "Vereador",
+   "urna": "Leandro Lima",
+   "nome": "Carlos Leandro Pereira Lima",
+   "partido": "REPUBLICANOS",
+   "pid": 24,
+   "resultado": "Suplente",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": true,
+   "idade_posse": 34,
+   "ocupacao": "Vereadora/vereador",
+   "instrucao": "Superior completo",
+   "processo": "06001922720246060078",
+   "declarou_bens": true,
+   "votos": 1196,
+   "bens": [],
+   "bens_total": 0
+  },
+  {
+   "sq": "60002004955",
+   "cargo": "Vereador",
+   "urna": "Carlos da Bodega",
+   "nome": "Antônio Carlos Gomes",
+   "partido": "PSB",
+   "pid": 9,
+   "resultado": "Eleito por média",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": true,
+   "idade_posse": 65,
+   "ocupacao": "Vereadora/vereador",
+   "instrucao": "Ensino fundamental completo",
+   "processo": "06002052620246060078",
+   "declarou_bens": true,
+   "votos": 1173,
+   "bens": [],
+   "bens_total": 0
+  },
+  {
+   "sq": "60002092519",
+   "cargo": "Vereador",
+   "urna": "Érica do Renan",
+   "nome": "Érica Serpa Viana Assunção",
+   "partido": "PRD",
+   "pid": 45,
+   "resultado": "Eleito por qp",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": false,
+   "idade_posse": 35,
+   "ocupacao": "Comerciante",
+   "instrucao": "Ensino médio completo",
+   "processo": "06003161020246060078",
+   "declarou_bens": true,
+   "votos": 1116,
+   "bens": [],
+   "bens_total": 0
+  },
+  {
+   "sq": "60002005169",
+   "cargo": "Vereador",
+   "urna": "Antônio Filho",
+   "nome": "Antonio Euzebio de Sousa Filho",
+   "partido": "PSD",
+   "pid": 22,
+   "resultado": "Suplente",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": true,
+   "idade_posse": 41,
+   "ocupacao": "Vereadora/vereador",
+   "instrucao": "Ensino médio completo",
+   "processo": "06002347620246060078",
+   "declarou_bens": true,
+   "votos": 1071,
+   "bens": [
+    [
+     "Outros bens imóveis",
+     100000.0
+    ],
+    [
+     "Casa",
+     90000.0
+    ],
+    [
+     "Terreno",
+     60000.0
+    ],
+    [
+     "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+     37000.0
+    ]
+   ],
+   "bens_total": 287000.0
+  },
+  {
+   "sq": "60002005071",
+   "cargo": "Vereador",
+   "urna": "Wanilson Ribeiro",
+   "nome": "Wanilson Ribeiro da Silva",
+   "partido": "MDB",
+   "pid": 49,
+   "resultado": "Eleito por média",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": false,
+   "idade_posse": 48,
+   "ocupacao": "Outros",
+   "instrucao": "Ensino médio completo",
+   "processo": "06002260220246060078",
+   "declarou_bens": false,
+   "votos": 980,
+   "bens": [],
+   "bens_total": 0
+  },
+  {
+   "sq": "60002092528",
+   "cargo": "Vereador",
+   "urna": "Tatiana Nogueira",
+   "nome": "Fatima Tatiana Freire Nogueira",
+   "partido": "PRD",
+   "pid": 20,
+   "resultado": "Eleito por média",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": true,
+   "idade_posse": 41,
+   "ocupacao": "Enfermeira/enfermeiro",
+   "instrucao": "Superior completo",
+   "processo": "06003066320246060078",
+   "declarou_bens": true,
+   "votos": 964,
+   "bens": [
+    [
+     "Casa",
+     200000.0
+    ]
+   ],
+   "bens_total": 200000.0
+  },
+  {
+   "sq": "60002005070",
+   "cargo": "Vereador",
+   "urna": "Jarlys do Juarez",
+   "nome": "Jarlys Rangel Pereira",
+   "partido": "MDB",
+   "pid": 51,
+   "resultado": "Suplente",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": false,
+   "idade_posse": 38,
+   "ocupacao": "Outros",
+   "instrucao": "Ensino médio completo",
+   "processo": "06002226220246060078",
+   "declarou_bens": true,
+   "votos": 927,
+   "bens": [
+    [
+     "Terreno",
+     50000.0
+    ]
+   ],
+   "bens_total": 50000.0
+  },
+  {
+   "sq": "60001995707",
+   "cargo": "Vereador",
+   "urna": "Erlon Lima",
+   "nome": "Erlon de Sousa Lima",
+   "partido": "REPUBLICANOS",
+   "pid": 52,
+   "resultado": "Suplente",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": false,
+   "idade_posse": 43,
+   "ocupacao": "Outros",
+   "instrucao": "Ensino médio completo",
+   "processo": "06001957920246060078",
+   "declarou_bens": true,
+   "votos": 918,
+   "bens": [
+    [
+     "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+     30000.0
+    ]
+   ],
+   "bens_total": 30000.0
+  },
+  {
+   "sq": "60001986852",
+   "cargo": "Vereador",
+   "urna": "Italo Sousa",
+   "nome": "José Italo Bezerra de Sousa",
+   "partido": "PT",
+   "pid": 50,
+   "resultado": "Eleito por qp",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": false,
+   "idade_posse": 28,
+   "ocupacao": "Outros",
+   "instrucao": "Ensino fundamental completo",
+   "processo": "06001350920246060078",
+   "declarou_bens": true,
+   "votos": 821,
+   "bens": [
+    [
+     "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+     15000.0
+    ]
+   ],
+   "bens_total": 15000.0
+  },
+  {
+   "sq": "60002004959",
+   "cargo": "Vereador",
+   "urna": "Luciano Pinheiro",
+   "nome": "Francisco Luciano Pinheiro da Silva",
+   "partido": "PSB",
+   "pid": 2,
+   "resultado": "Suplente",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": true,
+   "idade_posse": 64,
+   "ocupacao": "Vereadora/vereador",
+   "instrucao": "Ensino fundamental completo",
+   "processo": "06002503020246060078",
+   "declarou_bens": false,
+   "votos": 724,
+   "bens": [],
+   "bens_total": 0
+  },
+  {
+   "sq": "60002005170",
+   "cargo": "Vereador",
+   "urna": "Val da Ótica",
+   "nome": "Valdiglecia Silva dos Santos",
+   "partido": "PSD",
+   "pid": 53,
+   "resultado": "Suplente",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": false,
+   "idade_posse": 41,
+   "ocupacao": "Comerciante",
+   "instrucao": "Ensino médio incompleto",
+   "processo": "06002450820246060078",
+   "declarou_bens": false,
+   "votos": 588,
+   "bens": [],
+   "bens_total": 0
+  },
+  {
+   "sq": "60001986856",
+   "cargo": "Vereador",
+   "urna": "Gato Rocha",
+   "nome": "Gerlandio Rocha da Silva",
+   "partido": "PT",
+   "pid": 54,
+   "resultado": "Suplente",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": false,
+   "idade_posse": 43,
+   "ocupacao": "Servidor público municipal",
+   "instrucao": "Ensino médio completo",
+   "processo": "06001273220246060078",
+   "declarou_bens": true,
+   "votos": 516,
+   "bens": [],
+   "bens_total": 0
+  },
+  {
+   "sq": "60001914490",
+   "cargo": "Vice-prefeito",
+   "urna": "Jairo Jorge",
+   "nome": "Antônio Jairo do Nascimento Freitas",
+   "partido": "PDT",
+   "pid": null,
+   "resultado": "Não eleito",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": false,
+   "idade_posse": 33,
+   "ocupacao": "Estudante, bolsista, estagiária/estagiário e assemelhados",
+   "instrucao": "Superior incompleto",
+   "processo": "06000987920246060078",
+   "declarou_bens": true,
+   "votos": 0,
+   "bens": [],
+   "bens_total": 0
+  },
+  {
+   "sq": "60002008391",
+   "cargo": "Vice-prefeito",
+   "urna": "Regino Matos",
+   "nome": "Regino Pereira Matos",
+   "partido": "UNIÃO",
+   "pid": null,
+   "resultado": "Não eleito",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": false,
+   "idade_posse": 44,
+   "ocupacao": "Advogada/advogado",
+   "instrucao": "Superior completo",
+   "processo": "06002477520246060078",
+   "declarou_bens": true,
+   "votos": 0,
+   "bens": [
+    [
+     "Casa",
+     140000.0
+    ],
+    [
+     "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+     85000.0
+    ]
+   ],
+   "bens_total": 225000.0
+  },
+  {
+   "sq": "60002004922",
+   "cargo": "Vice-prefeito",
+   "urna": "Rafael das Casas",
+   "nome": "Rafael Ribeiro dos Santos",
+   "partido": "MDB",
+   "pid": null,
+   "resultado": "Eleito",
+   "registro": "Deferido",
+   "cassacao": "",
+   "diploma": "",
+   "reeleicao": true,
+   "idade_posse": 42,
+   "ocupacao": "Empresária/empresário",
+   "instrucao": "Ensino médio completo",
+   "processo": "06002174020246060078",
+   "declarou_bens": true,
+   "votos": 0,
+   "bens": [
+    [
+     "Casa",
+     1200000.0
+    ]
+   ],
+   "bens_total": 1200000.0
+  }
+ ]
+}

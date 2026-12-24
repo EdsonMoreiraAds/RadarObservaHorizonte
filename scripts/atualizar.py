@@ -3,7 +3,8 @@
 1. Baixa da API pública do SAPL tudo o que o build.py usa (/tmp/radar/raw).
 2. Roda o build.py, que gera /tmp/radar/data.json.
 3. Monta o index.html a partir do scripts/template.html, com as fotos de
-   data/fotos.json e as emendas que já estão no index.html.
+   data/fotos.json, os dados do TSE de data/tse.json (scripts/tse.py) e as
+   emendas que já estão no index.html.
 
     python3 scripts/atualizar.py            # baixa, gera e monta
     python3 scripts/atualizar.py --sem-baixar   # só gera e monta
@@ -82,7 +83,9 @@ def montar():
     m = re.search(r'<script id="emendas-data" type="application/json">(.*?)</script>', atual, re.S)
     emendas = m.group(1) if m else "null"
     t = open(os.path.join(AQUI, "template.html"), encoding="utf-8").read()
-    t = t.replace("__DATA__", js, 1).replace("__EMBED__", "true", 1).replace("__EMENDAS__", emendas, 1)
+    tp = os.path.join(RAIZ, "data", "tse.json")
+    tse = json.dumps(json.load(open(tp)), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") if os.path.exists(tp) else "null"
+    t = t.replace("__DATA__", js, 1).replace("__EMBED__", "true", 1).replace("__EMENDAS__", emendas, 1).replace("__TSE__", tse, 1)
     open(idx, "w", encoding="utf-8").write(t)
     print("index.html montado; última sessão", d["ultima_sessao"], "; gerado", d["gerado"])
 
