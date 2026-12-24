@@ -81,6 +81,17 @@ button{font:inherit;cursor:pointer}
 .tse h3{margin:0 0 6px;font-size:1rem}.tse p{margin:4px 0;font-size:14px}
 .ok-t{color:#0e6e99;font-weight:700}:root[data-mode=dark] .ok-t{color:var(--blue)}
 .tcard .st{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:14px}.tcard .st span{display:flex;flex-direction:column}.tcard .st small{color:var(--mut);font-size:12px}.tcard .st b{font-size:15px;white-space:nowrap}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:12px}
+.rgrid>.rest:not([hidden]){display:contents}.rgrid>button.fold{grid-column:1/-1;justify-self:start}
+.rcard{border:1px solid var(--line);border-top:5px solid var(--acc);border-radius:12px;background:var(--card);padding:0}
+.rcard[open]{grid-column:1/-1}
+.rcard>summary{list-style:none;cursor:pointer;padding:16px;display:flex;flex-direction:column;gap:8px}.rcard>summary::-webkit-details-marker{display:none}
+.rcard>summary:hover .rv,.rcard>summary:focus-visible .rv{text-decoration:underline}
+.rcard .rt{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.rcard .rt b{font-size:1.1rem;line-height:1.3}
+.rcard .rn{display:flex;flex-direction:column;align-items:center;background:var(--acc);color:#fff;border-radius:10px;padding:4px 10px;font-size:1.3rem;font-weight:800;line-height:1.1;flex:none}.rcard .rn small{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.rcard>summary{font-weight:400}.rcard .rb{font-size:14px;font-weight:600}.rcard .rf{font-size:13px;color:var(--mut)}
+.rcard .rv{font-size:13px;font-weight:700;color:var(--blued);border-top:1px solid var(--line);padding-top:8px}.rcard[open] .rv::after{content:" ▲"}.rcard:not([open]) .rv::after{content:" ▼"}
+.rcard .rd{padding:0 16px 16px}
 .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:12px}
 .hcard{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-top:5px solid var(--line);border-radius:12px;padding:16px;background:var(--card);display:flex;flex-direction:column;gap:10px;color:var(--ink)}
 .hcard:hover,.hcard:focus-visible{border-color:var(--blue);outline:none}
@@ -515,11 +526,14 @@ function problema(){
  const g={};
  legM().forEach(m=>m.r.forEach(r=>{(g[r]=g[r]||[]).push(m)}));
  const rows=Object.entries(g).filter(([,v])=>v.length>1).sort((a,b)=>b[1].length-a[1].length);
- $("plist").innerHTML=rows.slice(0,40).map(([r,v])=>{
+ const cards=rows.slice(0,40).map(([r,v])=>{
   v.sort((a,b)=>a.d.localeCompare(b.d));
   const nome=r.replace(/\b\w/g,c=>c.toUpperCase());
   const bs=[...new Set(v.flatMap(m=>m.b))].join(", ");
-  return `<details><summary>${esc(nome)} — ${v.length} pedidos${bs?" · "+esc(bs):""}</summary>${fold(v.map(itemHTML))}</details>`}).join("")||`<p class="empty">Nenhuma rua com pedido repetido nesta legislatura.</p>`;
+  const ini=fdate(v[0].d),fim=fdate(v[v.length-1].d);
+  const vs=[...new Set(v.flatMap(m=>authors(m).split(", ")))].filter(Boolean);
+  return `<details class="rcard"><summary><span class="rt"><b>${esc(nome)}</b><span class="rn">${v.length}<small>pedidos</small></span></span>${bs?`<span class="rb">📍 ${esc(bs)}</span>`:""}<span class="rf">De ${ini} a ${fim}</span><span class="rf">Pedido por ${esc(vs.slice(0,3).join(", "))}${vs.length>3?" e mais "+(vs.length-3):""}</span><span class="rv">Ver os pedidos</span></summary><div class="rd">${fold(v.map(itemHTML))}</div></details>`});
+ $("plist").innerHTML=rows.length?`<div class="rgrid">${fold(cards)}</div>`:`<p class="empty">Nenhuma rua com pedido repetido nesta legislatura.</p>`;
 }
 
 /* homenagem */
